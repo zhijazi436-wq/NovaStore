@@ -83,7 +83,7 @@ const CATEGORY_ORDER = [
   "Accessories",
   "Dr. C. Tuna"
 ];
-const PRICE_MARKUP_USD = 6;
+const PRICE_MARKUP_USD = 4;
 const USD_PER_TRY = window.FARMASI_USD_PER_TRY;
 
 const formatUSD = (amountInUSD) => new Intl.NumberFormat("en-US", {
