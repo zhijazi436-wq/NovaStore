@@ -3,318 +3,234 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaStore - Simple & Modern Online Store</title>
-  <!-- Google Fonts: Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Hijazi Shop | A little bit of everything</title>
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="Explore toys, stationery, gifts, accessories, sweets and everyday finds at Hijazi Shop.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Navigation Bar -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
-      <a href="#" class="brand-logo">
-        <span class="logo-icon">🛍️</span>
-        <span class="logo-text">Nova<strong>Store</strong></span>
+      <a href="#hero" class="brand-logo" aria-label="Hijazi Shop home">
+        <span class="logo-icon">✳</span>
+        <span class="logo-text">Hijazi <strong>Shop</strong><small>محل حجازي</small></span>
       </a>
 
-      <!-- Search Bar in Header -->
-      <div class="search-box">
+      <label class="search-box">
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="text" id="searchInput" placeholder="Search products..." aria-label="Search products">
-        <button id="clearSearchBtn" class="clear-search-btn" title="Clear search" style="display: none;">&times;</button>
-      </div>
+        <input type="search" id="searchInput" placeholder="Find something..." aria-label="Search products">
+        <button id="clearSearchBtn" class="clear-search-btn" type="button" title="Clear search" aria-label="Clear search" hidden>&times;</button>
+      </label>
 
-      <!-- Navigation Actions -->
       <div class="nav-actions">
-        <nav class="nav-links" id="navLinks">
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
           <a href="#hero" class="nav-link active">Home</a>
-          <a href="#products" class="nav-link">Products</a>
-          <a href="#features" class="nav-link">Why Us</a>
-          <a href="#newsletter" class="nav-link">Newsletter</a>
+          <a href="#products" class="nav-link">Shop</a>
+          <a href="#about" class="nav-link">About</a>
+          <button class="nav-link admin-open-btn" id="openAdminBtn" type="button">Admin</button>
         </nav>
 
-        <button class="cart-btn" id="openCartBtn" aria-label="View shopping cart">
+        <button class="cart-btn" id="openCartBtn" type="button" aria-label="View your shopping list">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="9" cy="21" r="1"></circle>
-            <circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            <path d="M6 3h12l2 18H4L6 3Z"></path>
+            <path d="M9 8a3 3 0 0 0 6 0"></path>
           </svg>
           <span class="cart-count-badge" id="cartCountBadge">0</span>
         </button>
 
-        <button class="menu-toggle-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
+        <button class="menu-toggle-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero-section" id="hero">
     <div class="container hero-container">
       <div class="hero-content">
-        <div class="hero-tag">✨ Season Highlights &amp; New Arrivals</div>
-        <h1 class="hero-title">Elevate Your Everyday Essentials</h1>
-        <p class="hero-subtitle">Discover handpicked, premium-quality lifestyle, apparel, and tech items crafted for style, comfort, and durability.</p>
+        <div class="hero-tag"><span>✦</span> Welcome to Hijazi Shop</div>
+        <h1 class="hero-title">A little bit of everything, <em>all in one place.</em></h1>
+        <p class="hero-subtitle">Find playful toys, school essentials, thoughtful gifts, accessories and everyday favorites. Take a look around and ask us about anything you love.</p>
         <div class="hero-buttons">
-          <a href="#products" class="btn btn-primary">
-            Explore Collection
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-          <a href="#features" class="btn btn-secondary">Learn More</a>
+          <a href="#products" class="btn btn-primary">Explore the shop <span aria-hidden="true">↘</span></a>
+          <a href="https://www.whatsapp.com/channel/0029Vb9JtnS002T5Bqzrsi0y" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Visit our WhatsApp</a>
         </div>
         <div class="hero-perks">
-          <div class="perk-item">
-            <span class="perk-icon">🚚</span>
-            <span>Free Shipping over $50</span>
-          </div>
-          <div class="perk-item">
-            <span class="perk-icon">🔄</span>
-            <span>30-Day Easy Returns</span>
-          </div>
-          <div class="perk-item">
-            <span class="perk-icon">⭐</span>
-            <span>4.9/5 Customer Rating</span>
-          </div>
+          <div class="perk-item"><span class="perk-icon">🧸</span><span>Toys &amp; games</span></div>
+          <div class="perk-item"><span class="perk-icon">✏️</span><span>School supplies</span></div>
+          <div class="perk-item"><span class="perk-icon">🎁</span><span>Gifts &amp; everyday finds</span></div>
         </div>
       </div>
       <div class="hero-visual">
         <div class="hero-card-preview">
-          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80" alt="Featured Watch" class="hero-img" loading="eager">
+          <img src="assets/products/photo-10.jpeg" alt="Board games and toys at Hijazi Shop" class="hero-img" fetchpriority="high">
           <div class="hero-floating-badge">
-            <span class="badge-icon">🔥</span>
-            <div>
-              <div class="badge-title">Special Offer</div>
-              <div class="badge-text">Up to 30% OFF this week</div>
-            </div>
+            <span class="badge-icon">✳</span>
+            <div><div class="badge-title">Something for everyone</div><div class="badge-text">Come see what’s in store</div></div>
           </div>
         </div>
+        <span class="hero-sparkle sparkle-one">✳</span>
+        <span class="hero-sparkle sparkle-two">✦</span>
       </div>
     </div>
   </section>
 
-  <!-- Products Section -->
   <section class="products-section" id="products">
     <div class="container">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Featured Products</h2>
-          <p class="section-subtitle">Carefully curated items chosen for exceptional quality and value.</p>
+          <span class="eyebrow">Take a look around</span>
+          <h2 class="section-title">A few of our favorites</h2>
+          <p class="section-subtitle">Browse the photos, then ask us about current prices and availability.</p>
         </div>
-        
-        <!-- Category Filter Tabs -->
-        <div class="category-filters" id="categoryFilters">
-          <button class="filter-pill active" data-category="all">All Items</button>
-          <button class="filter-pill" data-category="electronics">Electronics</button>
-          <button class="filter-pill" data-category="fashion">Fashion &amp; Apparel</button>
-          <button class="filter-pill" data-category="accessories">Accessories</button>
-          <button class="filter-pill" data-category="lifestyle">Home &amp; Living</button>
+        <div class="category-filters" id="categoryFilters" aria-label="Filter products by category">
+          <button class="filter-pill active" type="button" data-category="all">Everything</button>
+          <button class="filter-pill" type="button" data-category="toys">Toys &amp; games</button>
+          <button class="filter-pill" type="button" data-category="stationery">Stationery</button>
+          <button class="filter-pill" type="button" data-category="accessories">Accessories</button>
+          <button class="filter-pill" type="button" data-category="party">Party</button>
+          <button class="filter-pill" type="button" data-category="sweets">Sweets</button>
+          <button class="filter-pill" type="button" data-category="everyday">Everyday</button>
+          <button class="filter-pill" type="button" data-category="more">More finds</button>
         </div>
       </div>
 
-      <!-- Active Filters Status / Result Count -->
-      <div class="catalog-status" id="catalogStatus">
-        <span id="resultsCount">Showing all products</span>
-      </div>
-
-      <!-- Products Grid -->
-      <div class="products-grid" id="productsGrid">
-        <!-- Rendered dynamically by JavaScript -->
-      </div>
-
-      <!-- Empty State (hidden by default) -->
-      <div class="empty-results" id="emptyResults" style="display: none;">
-        <div class="empty-icon">🔍</div>
-        <h3>No products found</h3>
-        <p>Try searching for another keyword or switch category filters.</p>
-        <button class="btn btn-secondary" id="resetFilterBtn">Reset Filters</button>
+      <div class="catalog-status"><span id="resultsCount" aria-live="polite">Loading shop photos...</span><span class="price-note">Ask us to confirm current prices &amp; availability</span></div>
+      <div class="products-grid" id="productsGrid"></div>
+      <div class="empty-results" id="emptyResults" hidden>
+        <div class="empty-icon">⌕</div>
+        <h3>No matching finds</h3>
+        <p>Try another search or choose a different category.</p>
+        <button class="btn btn-secondary" id="resetFilterBtn" type="button">Reset filters</button>
       </div>
     </div>
   </section>
 
-  <!-- Features / Value Prop Section -->
-  <section class="features-section" id="features">
+  <section class="features-section" id="about">
     <div class="container">
+      <div class="about-heading">
+        <span class="eyebrow">A neighborhood favorite</span>
+        <h2 class="section-title">Small finds. Big smiles.</h2>
+        <p>From playtime and school days to little celebrations, Hijazi Shop brings together useful things and fun surprises for the whole family.</p>
+      </div>
       <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon-box">⚡</div>
-          <h3>Lightning Fast Delivery</h3>
-          <p>Orders are dispatched within 24 hours with tracked express courier delivery right to your doorstep.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon-box">🛡️</div>
-          <h3>Secure Payment</h3>
-          <p>Your transactions are encrypted with industry-standard 256-bit SSL protocols. 100% safe &amp; secure.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon-box">💎</div>
-          <h3>Premium Quality</h3>
-          <p>Every single product is inspected by our quality assurance team to guarantee utmost satisfaction.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon-box">💬</div>
-          <h3>24/7 Dedicated Support</h3>
-          <p>Our friendly customer support specialists are ready around the clock to help you with any questions.</p>
-        </div>
+        <article class="feature-card"><div class="feature-icon-box">🧸</div><h3>Play &amp; learn</h3><p>Discover games, toys and learning picks for curious kids.</p></article>
+        <article class="feature-card"><div class="feature-icon-box">✏️</div><h3>Ready for school</h3><p>Browse stationery, notebooks, art supplies and more.</p></article>
+        <article class="feature-card"><div class="feature-icon-box">🎈</div><h3>Make it a celebration</h3><p>Find party decorations, favors and cheerful little extras.</p></article>
+        <article class="feature-card"><div class="feature-icon-box">💬</div><h3>Ask us anytime</h3><p>Message or visit us to confirm the latest price and availability.</p></article>
       </div>
     </div>
   </section>
 
-  <!-- Newsletter Section -->
-  <section class="newsletter-section" id="newsletter">
+  <section class="newsletter-section" id="whatsapp">
     <div class="container">
       <div class="newsletter-wrapper">
         <div class="newsletter-content">
-          <span class="newsletter-tag">Join Our Community</span>
-          <h2>Get 15% Off Your First Order</h2>
-          <p>Subscribe to our weekly newsletter to receive exclusive promotions, early product drops, and style inspiration.</p>
+          <span class="newsletter-tag">Stay in the loop</span>
+          <h2>See what’s new at Hijazi Shop</h2>
+          <p>Follow our WhatsApp channel for shop updates, new finds and daily offers.</p>
         </div>
-        <form class="newsletter-form" id="newsletterForm">
-          <input type="email" id="newsletterEmail" placeholder="Enter your email address..." required aria-label="Email Address">
-          <button type="submit" class="btn btn-primary">Subscribe</button>
-        </form>
+        <a class="btn btn-light" href="https://www.whatsapp.com/channel/0029Vb9JtnS002T5Bqzrsi0y" target="_blank" rel="noopener noreferrer">Follow on WhatsApp <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-container">
       <div class="footer-brand">
-        <div class="brand-logo">
-          <span class="logo-icon">🛍️</span>
-          <span class="logo-text">Nova<strong>Store</strong></span>
-        </div>
-        <p class="footer-desc">Your destination for carefully designed goods, everyday essentials, and modern lifestyle products.</p>
-        <div class="social-links">
-          <a href="#" class="social-icon" aria-label="Twitter">🐦</a>
-          <a href="#" class="social-icon" aria-label="Instagram">📸</a>
-          <a href="#" class="social-icon" aria-label="Facebook">📘</a>
-          <a href="#" class="social-icon" aria-label="Pinterest">📌</a>
-        </div>
+        <a href="#hero" class="brand-logo"><span class="logo-icon">✳</span><span class="logo-text">Hijazi <strong>Shop</strong><small>محل حجازي</small></span></a>
+        <p class="footer-desc">Toys, stationery, gifts, accessories, sweets and everyday finds for your family.</p>
       </div>
-
-      <div class="footer-links-group">
-        <h4>Shop</h4>
-        <a href="#products">Electronics</a>
-        <a href="#products">Fashion</a>
-        <a href="#products">Accessories</a>
-        <a href="#products">New Arrivals</a>
-      </div>
-
-      <div class="footer-links-group">
-        <h4>Customer Care</h4>
-        <a href="#">Track Order</a>
-        <a href="#">Shipping &amp; Delivery</a>
-        <a href="#">Return Policy</a>
-        <a href="#">FAQs</a>
-      </div>
-
-      <div class="footer-links-group">
-        <h4>Contact Us</h4>
-        <p>support@novastore.example</p>
-        <p>+1 (800) 555-0199</p>
-        <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
-      </div>
+      <div class="footer-links-group"><h4>Explore</h4><a href="#products">Shop all</a><a href="#products">Toys &amp; games</a><a href="#products">Stationery</a><a href="#products">Gifts &amp; party</a></div>
+      <div class="footer-links-group"><h4>Need a hand?</h4><p>Ask us about current prices and availability.</p><a href="https://www.whatsapp.com/channel/0029Vb9JtnS002T5Bqzrsi0y" target="_blank" rel="noopener noreferrer">WhatsApp channel ↗</a></div>
     </div>
-
     <div class="footer-bottom">
-      <div class="container footer-bottom-container">
-        <p>&copy; 2026 NovaStore Inc. All rights reserved.</p>
-        <div class="payment-methods">
-          <span class="payment-tag">💳 Visa</span>
-          <span class="payment-tag">💳 Mastercard</span>
-          <span class="payment-tag">💳 PayPal</span>
-          <span class="payment-tag">💳 Apple Pay</span>
-        </div>
-      </div>
+      <div class="container footer-bottom-container"><p>&copy; 2026 Hijazi Shop. All rights reserved.</p><span>محل حجازي</span></div>
     </div>
   </footer>
 
-  <!-- Shopping Cart Slide-in Drawer -->
   <div class="cart-backdrop" id="cartBackdrop"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Your shopping list" aria-modal="true">
     <div class="cart-header">
-      <div class="cart-header-title">
-        <span class="cart-header-icon">🛍️</span>
-        <h3>Your Cart (<span id="cartTotalItems">0</span>)</h3>
-      </div>
-      <button class="close-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+      <div class="cart-header-title"><span class="cart-header-icon">✳</span><h3>Your list (<span id="cartTotalItems">0</span>)</h3></div>
+      <button class="close-btn" id="closeCartBtn" type="button" aria-label="Close list">&times;</button>
     </div>
-
-    <div class="cart-items-container" id="cartItemsContainer">
-      <!-- Cart items rendered dynamically -->
-    </div>
-
-    <!-- Empty Cart Notification -->
+    <div class="cart-items-container" id="cartItemsContainer"></div>
     <div class="cart-empty" id="cartEmptyState">
-      <div class="empty-cart-icon">🛒</div>
-      <h4>Your cart is empty</h4>
-      <p>Explore our catalog and find something you love!</p>
-      <button class="btn btn-primary" id="startShoppingBtn">Start Shopping</button>
+      <div class="empty-cart-icon">♡</div><h4>Your list is empty</h4><p>Save a few things you’d like to ask us about.</p>
+      <button class="btn btn-primary" id="startShoppingBtn" type="button">Browse the shop</button>
     </div>
-
     <div class="cart-footer" id="cartFooter">
-      <div class="cart-summary-line">
-        <span>Subtotal</span>
-        <span id="cartSubtotal">$0.00</span>
-      </div>
-      <div class="cart-summary-line">
-        <span>Estimated Shipping</span>
-        <span id="cartShipping">Free</span>
-      </div>
-      <div class="cart-summary-line total">
-        <span>Total</span>
-        <span id="cartTotal">$0.00</span>
-      </div>
-      <button class="btn btn-primary btn-block checkout-btn" id="checkoutBtn">
-        Proceed to Checkout
-      </button>
-      <button class="btn-text-clear" id="clearCartBtn">Clear Cart</button>
+      <p class="list-note">Prices and availability are confirmed by the shop.</p>
+      <a class="btn btn-primary btn-block checkout-btn" id="checkoutBtn" href="https://www.whatsapp.com/channel/0029Vb9JtnS002T5Bqzrsi0y" target="_blank" rel="noopener noreferrer">Visit our WhatsApp channel ↗</a>
+      <button class="btn-text-clear" id="clearCartBtn" type="button">Clear list</button>
     </div>
   </aside>
 
-  <!-- Quick View Modal -->
   <div class="modal-backdrop" id="quickViewBackdrop">
-    <div class="modal-card" id="quickViewModal">
-      <button class="modal-close-btn" id="closeModalBtn" aria-label="Close details">&times;</button>
-      <div class="modal-body" id="modalBody">
-        <!-- Injected via JavaScript -->
-      </div>
+    <div class="modal-card" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close-btn" id="closeModalBtn" type="button" aria-label="Close details">&times;</button>
+      <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
-  <!-- Checkout Success Modal -->
-  <div class="modal-backdrop" id="checkoutBackdrop">
-    <div class="modal-card checkout-modal-card">
-      <div class="checkout-success-body">
-        <div class="success-icon">🎉</div>
-        <h2>Thank You for Your Order!</h2>
-        <p class="order-id-text">Order #<strong>NS-<span id="orderNumber">74829</span></strong></p>
-        <p>A confirmation email with tracking details has been simulated. Your items will be packed and shipped shortly.</p>
-        <div class="order-summary-box" id="checkoutOrderSummary">
-          <!-- Summary injected by JS -->
+  <div class="admin-backdrop" id="adminBackdrop" hidden>
+    <section class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <button class="modal-close-btn" id="closeAdminBtn" type="button" aria-label="Close admin panel">&times;</button>
+      <div class="admin-panel-content">
+        <span class="eyebrow">Hijazi Shop</span>
+        <h2 id="adminTitle">Store administration</h2>
+        <p class="admin-status" id="adminStatus" role="status">Local product management is available in this browser. Configure Supabase only if you need secure shared access.</p>
+
+        <form class="admin-login-form" id="adminLoginForm">
+          <label>Email<input type="email" id="adminEmail" autocomplete="username" required></label>
+          <label>Password<input type="password" id="adminPassword" autocomplete="current-password" required></label>
+          <button class="btn btn-primary" type="submit">Sign in</button>
+        </form>
+
+        <div class="admin-signed-in" id="adminSignedIn" hidden>
+          <div class="admin-session-row">
+            <p id="adminAccountLabel"></p>
+            <button class="btn btn-secondary" id="adminSignOutBtn" type="button">Sign out</button>
+          </div>
+          <p class="admin-status" id="adminCatalogStatus" role="status"></p>
+          <button class="btn btn-primary" id="importCatalogBtn" type="button" hidden>Publish the current 69 photo listings</button>
+
+          <form class="admin-product-form" id="adminProductForm" hidden>
+            <h3>Add a product</h3>
+            <label>Product name<input type="text" id="newProductName" maxlength="120" required></label>
+            <label>Category
+              <select id="newProductCategory" required>
+                <option value="toys">Toys &amp; games</option>
+                <option value="stationery">Stationery</option>
+                <option value="accessories">Accessories</option>
+                <option value="party">Party &amp; gifts</option>
+                <option value="sweets">Sweets &amp; treats</option>
+                <option value="everyday">Everyday</option>
+                <option value="more">More finds</option>
+              </select>
+            </label>
+            <label>Description<textarea id="newProductDescription" rows="3" maxlength="500" required></textarea></label>
+            <label>Product photo<input type="file" id="newProductImage" accept="image/jpeg,image/png,image/webp" required></label>
+            <button class="btn btn-primary" type="submit">Add product</button>
+          </form>
+
+          <div class="admin-product-management" id="adminProductManagement" hidden>
+            <h3>Catalog products</h3>
+            <ul class="admin-product-list" id="adminProductList"></ul>
+          </div>
         </div>
-        <button class="btn btn-primary" id="finishCheckoutBtn">Continue Shopping</button>
       </div>
-    </div>
+    </section>
   </div>
 
-  <!-- Toast Notification Container -->
-  <div class="toast-container" id="toastContainer"></div>
-
-  <!-- Application Logic -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 </body>
 </html>

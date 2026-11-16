@@ -1,200 +1,94 @@
-/**
- * NovaStore - Main Application JavaScript
- * Fully interactive shopping cart, product filter, search, modals & toasts.
- */
-
-// ==========================================
-// 1. Product Catalog Data
-// ==========================================
-const PRODUCTS = [
-  {
-    id: 1,
-    name: "Aura Noise-Cancelling Headphones",
-    category: "electronics",
-    price: 189.99,
-    oldPrice: 249.99,
-    rating: 4.9,
-    reviewCount: 142,
-    badge: "sale",
-    badgeLabel: "Save $60",
-    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=80",
-    description: "Immerse yourself in pure studio sound with active hybrid noise cancellation, 40-hour battery life, and ultra-plush memory foam earcups.",
-    features: [
-      "Active Hybrid Noise Cancellation (ANC)",
-      "Up to 40 hours of playback per charge",
-      "Bluetooth 5.3 & Low Latency Audio",
-      "Built-in crystal clear microphone array"
-    ]
-  },
-  {
-    id: 2,
-    name: "Minimalist Chrono Watch",
-    category: "accessories",
-    price: 129.00,
-    oldPrice: 155.00,
-    rating: 4.8,
-    reviewCount: 98,
-    badge: "popular",
-    badgeLabel: "Best Seller",
-    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=80",
-    description: "Crafted with 316L surgical stainless steel and scratch-resistant sapphire crystal glass, this timepiece combines classic elegance with everyday durability.",
-    features: [
-      "Japanese Quartz Movement",
-      "Water resistant to 50 meters (5 ATM)",
-      "Genuine Italian leather interchangeable strap",
-      "Ultra-slim 7.5mm case profile"
-    ]
-  },
-  {
-    id: 3,
-    name: "Urban Organic Cotton Hoodie",
-    category: "fashion",
-    price: 64.50,
-    oldPrice: null,
-    rating: 4.7,
-    reviewCount: 64,
-    badge: "new",
-    badgeLabel: "New Arrival",
-    image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500&auto=format&fit=crop&q=80",
-    description: "Spun from 100% certified organic heavyweight cotton. Features a relaxed unisex silhouette, brushed interior fleece, and reinforced stitching.",
-    features: [
-      "100% GOTS Certified Organic Cotton",
-      "Pre-shrunk fabric to retain shape wash after wash",
-      "Kangaroo pocket with hidden headphone pass-through",
-      "Eco-friendly non-toxic dyes"
-    ]
-  },
-  {
-    id: 4,
-    name: "Smart Ambient LED Desk Lamp",
-    category: "lifestyle",
-    price: 49.99,
-    oldPrice: 69.99,
-    rating: 4.6,
-    reviewCount: 81,
-    badge: "sale",
-    badgeLabel: "Sale",
-    image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&auto=format&fit=crop&q=80",
-    description: "Engineered to eliminate glare and eye strain. Features stepless dimming, 5 color temperature modes, wireless phone charging base, and touch controls.",
-    features: [
-      "10W Fast Qi Wireless Charging pad built into base",
-      "Color temperature range 2700K - 6500K",
-      "Auto-off 45-minute sleep timer",
-      "Multi-angle foldable aluminum alloy arm"
-    ]
-  },
-  {
-    id: 5,
-    name: "Full-Grain Leather Everyday Backpack",
-    category: "accessories",
-    price: 145.00,
-    oldPrice: 180.00,
-    rating: 4.9,
-    reviewCount: 112,
-    badge: "popular",
-    badgeLabel: "Popular",
-    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&auto=format&fit=crop&q=80",
-    description: "A timeless companion for work, travel, and commutes. Fits up to a 16-inch laptop with dedicated shock-proof padding and weather-resistant zippers.",
-    features: [
-      "Padded compartment fits up to 16\" laptop",
-      "Water-repellent vegetable-tanned leather finish",
-      "Ergonomic breathable mesh shoulder straps",
-      "Luggage pass-through strap for easy travel"
-    ]
-  },
-  {
-    id: 6,
-    name: "True Wireless Studio Earbuds",
-    category: "electronics",
-    price: 89.00,
-    oldPrice: 110.00,
-    rating: 4.7,
-    reviewCount: 230,
-    badge: "sale",
-    badgeLabel: "20% OFF",
-    image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&auto=format&fit=crop&q=80",
-    description: "Compact in-ear wireless earphones offering deep dynamic bass, IPX7 sweat resistance, and up to 32 hours total playtime with the pocket charging case.",
-    features: [
-      "IPX7 waterproof and sweatproof rating",
-      "8 hours battery per charge + 24 hours in case",
-      "Intuitive smart touch controls for tracks and calls",
-      "Fast Type-C charging (10 min charge = 2 hrs playtime)"
-    ]
-  },
-  {
-    id: 7,
-    name: "Heritage Canvas Low-Top Sneakers",
-    category: "fashion",
-    price: 75.00,
-    oldPrice: null,
-    rating: 4.8,
-    reviewCount: 57,
-    badge: "new",
-    badgeLabel: "New",
-    image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500&auto=format&fit=crop&q=80",
-    description: "Classic court-inspired canvas sneakers engineered with an orthopedic cushioned footbed and durable vulcanized rubber outsole for all-day comfort.",
-    features: [
-      "Breathable double-ply heavy cotton canvas",
-      "Cushioned memory foam arch support insole",
-      "Non-slip vulcanized waffle rubber sole",
-      "Reinforced aluminum lace eyelets"
-    ]
-  },
-  {
-    id: 8,
-    name: "Ceramic Pour-Over Coffee Dripper Set",
-    category: "lifestyle",
-    price: 38.00,
-    oldPrice: 48.00,
-    rating: 4.9,
-    reviewCount: 76,
-    badge: "popular",
-    badgeLabel: "Top Rated",
-    image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&auto=format&fit=crop&q=80",
-    description: "Master the art of handcrafted artisanal coffee. Heat-retentive matte ceramic dripper coupled with a 600ml borosilicate glass decanter.",
-    features: [
-      "High-fired thermal ceramic cone dripper",
-      "Heat-resistant 600ml borosilicate glass carafe",
-      "Includes 40 biodegradable unbleached cone filters",
-      "Dishwasher safe and easy to clean"
-    ]
-  }
+const PHOTO_DETAILS = [
+  { name: "Alphabet & shape learning board", category: "toys", description: "Colorful letters and shapes for playful early learning." },
+  { name: "Children's learning books & activity sets", category: "stationery", description: "Bright books and activities for curious young learners." },
+  { name: "Dolls, pretend play & hair accessories", category: "toys", description: "A cheerful mix of dolls, pretend-play toys and little accessories." },
+  { name: "Hair clips, pins & party supplies", category: "party", description: "A colorful selection of small accessories and celebration extras." },
+  { name: "Necklaces, hair clips & accessories", category: "accessories", description: "Browse the photo for jewelry and everyday accessory finds." },
+  { name: "Colorful balls & outdoor play toys", category: "toys", description: "Bright toys for active play and outdoor fun." },
+  { name: "Craft, stationery & everyday tools", category: "stationery", description: "A handy mix of school, craft and everyday essentials." },
+  { name: "Drinks, sweets & little treats", category: "sweets", description: "A few of the treats and drinks shown in the shop photos." },
+  { name: "Pens, notebooks & school essentials", category: "stationery", description: "Useful supplies for school, homework and creative projects." },
+  { name: "Chess, UNO & family board games", category: "toys", description: "Classic games to bring everyone together around the table." },
+  { name: "Decorative clocks & home essentials", category: "everyday", description: "A look at clocks and useful everyday items in the shop." },
+  { name: "Water toys & colorful play balls", category: "toys", description: "Playtime picks for little ones; ask us about the options." },
+  { name: "Pendant necklaces", category: "accessories", description: "Decorative pendant necklaces in different styles." },
+  { name: "Eyelash tools & stainless-steel clips", category: "accessories", description: "Beauty accessories shown in the product photo." },
+  { name: "Colorful modeling dough", category: "toys", description: "A bright assortment for hands-on creative play." },
+  { name: "Delicate pendant necklaces", category: "accessories", description: "Take a closer look at the necklace designs in the photo." },
+  { name: "2-in-1 tabletop basketball game", category: "toys", description: "A compact basketball game for friendly play at home." },
+  { name: "Tabletop football game", category: "toys", description: "A family-style table football game for game night." },
+  { name: "Colorful board game", category: "toys", description: "A playful tabletop game; ask us for details." },
+  { name: "Spider-Man figure & launcher set", category: "toys", description: "A superhero-themed play set marked for ages 3+." },
+  { name: "Mini pull-back vehicle set", category: "toys", description: "A colorful multi-vehicle set with cars and emergency vehicles." },
+  { name: "Character clocks & picture frames", category: "everyday", description: "Fun character designs for a child's room or a small gift." },
+  { name: "Children's 2-in-1 shampoo & conditioner", category: "everyday", description: "Children's hair-care bottles shown in the shop photo." },
+  { name: "Party favor sets", category: "party", description: "Ready-to-go themed favors for birthdays and celebrations." },
+  { name: "Children's sewing machine play set", category: "toys", description: "A pretend-play sewing machine set shown in the photo." },
+  { name: "Happy Family dress-up play set", category: "toys", description: "A pretend-play set with a toy iron and sewing machine." },
+  { name: "40-piece die-cast car set", category: "toys", description: "A collection of small die-cast cars, marked for ages 3+." },
+  { name: "Early-learning games & activity toys", category: "toys", description: "A photo selection of colorful educational games and toys." },
+  { name: "Colored pencils & creative stationery", category: "stationery", description: "Coloring supplies for schoolwork and art time." },
+  { name: "Calculators, pens & school supplies", category: "stationery", description: "School and desk essentials shown together in the display." },
+  { name: "Tissues, notebooks & paper goods", category: "everyday", description: "A practical mix of paper goods and everyday stationery." },
+  { name: "Chocolate bars, biscuits & sweets", category: "sweets", description: "A selection of well-known sweet treats from the shop shelf." },
+  { name: "Notebooks & copy paper", category: "stationery", description: "Paper supplies for notes, homework and everyday use." },
+  { name: "Remote-control model cars", category: "toys", description: "Model vehicles shown in the shop photo; ask about available colors." },
+  { name: "Hello Kitty ride-on toy car", category: "toys", description: "A pink character-themed toy car shown in the photo." },
+  { name: "Children's interest play set", category: "toys", description: "A pretend-play kit with colorful accessories for imaginative play." },
+  { name: "Colorful play balls", category: "toys", description: "Bright balls for playtime; ask us about sizes and designs." },
+  { name: "Flower hair clips & claw clips", category: "accessories", description: "Decorative flower clips and everyday hair claws." },
+  { name: "Everyday socks", category: "accessories", description: "A selection of socks in assorted colors and styles." },
+  { name: "Party decorations & celebration extras", category: "party", description: "Browse the photo for small party and gift-ready supplies." },
+  { name: "Calculator, glue & school essentials", category: "stationery", description: "Desk and classroom supplies shown in the store display." },
+  { name: "Toy cars, balloons & little surprises", category: "toys", description: "A look at some of the toys and small gifts in the shop." },
+  { name: "Remote-control graffiti car", category: "toys", description: "A remote-control car with a colorful graffiti-style design." },
+  { name: "Fire truck & rescue vehicle set", category: "toys", description: "A toy fire transporter with rescue vehicles and accessories." },
+  { name: "Children's doctor kit", category: "toys", description: "A pretend-play medical kit in a handy carry case." },
+  { name: "Happy Family dollhouse set", category: "toys", description: "A dollhouse play set with dolls and miniature furniture." },
+  { name: "Pink toy microphone", category: "toys", description: "A playful microphone toy shown in its box." },
+  { name: "Mini home appliances play set", category: "toys", description: "A pretend-play set with miniature home appliances." },
+  { name: "Kitchen & home pretend-play set", category: "toys", description: "A colorful toy set for make-believe cooking and home play." }
 ];
 
-// Fallback SVG placeholder in case image fails to load
-const FALLBACK_IMAGE = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23e2e8f0"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="20" fill="%2364748b">NovaStore Product</text></svg>`;
+const CATEGORY_LABELS = {
+  toys: "Toys & games",
+  stationery: "Stationery",
+  accessories: "Accessories",
+  party: "Party & gifts",
+  sweets: "Sweets & treats",
+  everyday: "Everyday",
+  more: "More finds"
+};
+const PHOTO_CATALOG_DRAFTS = Array.from({ length: 69 }, (_, index) => {
+  const details = PHOTO_DETAILS[index] || {
+    name: `More shop find ${index + 1}`,
+    category: "more",
+    description: "See the photo for details, then ask us about price and availability."
+  };
+  return {
+    id: index + 1,
+    ...details,
+    image: `assets/products/photo-${String(index + 1).padStart(2, "0")}.jpeg`
+  };
+});
+const LOCAL_CATALOG_KEY = "hijazi_shop_catalog";
+const LOCAL_IMAGE_DB_NAME = "hijazi_shop_images";
+const LOCAL_IMAGE_STORE_NAME = "images";
+let PRODUCTS = [...PHOTO_CATALOG_DRAFTS];
+let supabaseClient = null;
+let cloudCatalogInitialized = false;
+let adminUser = null;
+let localCatalogError = "";
+let localImageDbPromise = null;
+const localImageUrls = new Map();
+const FALLBACK_IMAGE = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480"><rect width="100%" height="100%" fill="#eee9dd"/><text x="50%" y="50%" text-anchor="middle" fill="#6d7565" font-family="sans-serif" font-size="24">Hijazi Shop</text></svg>'
+);
 
-// ==========================================
-// 2. Application State
-// ==========================================
-let cart = [];
+let shoppingList = [];
 let currentCategory = "all";
 let currentSearch = "";
 
-// Load cart from LocalStorage on initialization
-function loadCartFromStorage() {
-  try {
-    const saved = localStorage.getItem("novastore_cart");
-    if (saved) {
-      cart = JSON.parse(saved);
-    }
-  } catch (e) {
-    console.error("Failed to parse cart from storage:", e);
-    cart = [];
-  }
-}
-
-function saveCartToStorage() {
-  try {
-    localStorage.setItem("novastore_cart", JSON.stringify(cart));
-  } catch (e) {
-    console.error("Failed to save cart to storage:", e);
-  }
-}
-
-// ==========================================
-// 3. DOM Elements Cache
-// ==========================================
 const productsGrid = document.getElementById("productsGrid");
 const emptyResults = document.getElementById("emptyResults");
 const resultsCount = document.getElementById("resultsCount");
@@ -202,8 +96,6 @@ const categoryFilters = document.getElementById("categoryFilters");
 const searchInput = document.getElementById("searchInput");
 const clearSearchBtn = document.getElementById("clearSearchBtn");
 const resetFilterBtn = document.getElementById("resetFilterBtn");
-
-// Cart Elements
 const openCartBtn = document.getElementById("openCartBtn");
 const closeCartBtn = document.getElementById("closeCartBtn");
 const cartDrawer = document.getElementById("cartDrawer");
@@ -213,99 +105,190 @@ const cartEmptyState = document.getElementById("cartEmptyState");
 const cartFooter = document.getElementById("cartFooter");
 const cartCountBadge = document.getElementById("cartCountBadge");
 const cartTotalItems = document.getElementById("cartTotalItems");
-const cartSubtotal = document.getElementById("cartSubtotal");
-const cartShipping = document.getElementById("cartShipping");
-const cartTotal = document.getElementById("cartTotal");
 const clearCartBtn = document.getElementById("clearCartBtn");
 const startShoppingBtn = document.getElementById("startShoppingBtn");
-const checkoutBtn = document.getElementById("checkoutBtn");
-
-// Quick View Modal Elements
 const quickViewBackdrop = document.getElementById("quickViewBackdrop");
 const closeModalBtn = document.getElementById("closeModalBtn");
 const modalBody = document.getElementById("modalBody");
-
-// Checkout Success Modal Elements
-const checkoutBackdrop = document.getElementById("checkoutBackdrop");
-const finishCheckoutBtn = document.getElementById("finishCheckoutBtn");
-const orderNumber = document.getElementById("orderNumber");
-const checkoutOrderSummary = document.getElementById("checkoutOrderSummary");
-
-// Newsletter Form & Mobile Navigation
-const newsletterForm = document.getElementById("newsletterForm");
-const newsletterEmail = document.getElementById("newsletterEmail");
 const mobileMenuBtn = document.getElementById("mobileMenuBtn");
 const navLinks = document.getElementById("navLinks");
 const toastContainer = document.getElementById("toastContainer");
+const openAdminBtn = document.getElementById("openAdminBtn");
+const adminBackdrop = document.getElementById("adminBackdrop");
+const closeAdminBtn = document.getElementById("closeAdminBtn");
+const adminStatus = document.getElementById("adminStatus");
+const adminLoginForm = document.getElementById("adminLoginForm");
+const adminSignedIn = document.getElementById("adminSignedIn");
+const adminAccountLabel = document.getElementById("adminAccountLabel");
+const adminCatalogStatus = document.getElementById("adminCatalogStatus");
+const importCatalogBtn = document.getElementById("importCatalogBtn");
+const adminProductForm = document.getElementById("adminProductForm");
+const adminProductManagement = document.getElementById("adminProductManagement");
+const adminProductList = document.getElementById("adminProductList");
+const adminSignOutBtn = document.getElementById("adminSignOutBtn");
 
-// ==========================================
-// 4. Product Rendering & Filtering
-// ==========================================
-function renderProducts() {
-  const filtered = PRODUCTS.filter((item) => {
-    const matchCat = (currentCategory === "all") || (item.category === currentCategory);
-    const query = currentSearch.trim().toLowerCase();
-    const matchSearch = query === "" || 
-      item.name.toLowerCase().includes(query) || 
-      item.category.toLowerCase().includes(query) ||
-      item.description.toLowerCase().includes(query);
-    return matchCat && matchSearch;
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function openLocalImageDatabase() {
+  if (!("indexedDB" in window)) {
+    return Promise.reject(new Error("This browser does not support local product photo storage."));
+  }
+  if (!localImageDbPromise) {
+    localImageDbPromise = new Promise((resolve, reject) => {
+      const request = window.indexedDB.open(LOCAL_IMAGE_DB_NAME, 1);
+      request.onupgradeneeded = () => {
+        request.result.createObjectStore(LOCAL_IMAGE_STORE_NAME);
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error || new Error("Unable to open local product photo storage."));
+      request.onblocked = () => reject(new Error("Local product photo storage is blocked by another browser tab."));
+    });
+  }
+  return localImageDbPromise;
+}
+
+async function storeLocalImage(imageId, imageBlob) {
+  const database = await openLocalImageDatabase();
+  await new Promise((resolve, reject) => {
+    const transaction = database.transaction(LOCAL_IMAGE_STORE_NAME, "readwrite");
+    transaction.objectStore(LOCAL_IMAGE_STORE_NAME).put(imageBlob, imageId);
+    transaction.oncomplete = resolve;
+    transaction.onerror = () => reject(transaction.error || new Error("Unable to save the product photo."));
+    transaction.onabort = () => reject(transaction.error || new Error("Saving the product photo was cancelled."));
   });
+}
 
-  // Update status label
-  if (filtered.length === 0) {
-    productsGrid.innerHTML = "";
-    emptyResults.style.display = "block";
-    resultsCount.textContent = "No products found";
-    return;
+async function readLocalImage(imageId) {
+  const database = await openLocalImageDatabase();
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(LOCAL_IMAGE_STORE_NAME, "readonly");
+    const request = transaction.objectStore(LOCAL_IMAGE_STORE_NAME).get(imageId);
+    request.onsuccess = () => resolve(request.result || null);
+    request.onerror = () => reject(request.error || new Error("Unable to read the product photo."));
+  });
+}
+
+async function removeLocalImage(imageId) {
+  const database = await openLocalImageDatabase();
+  await new Promise((resolve, reject) => {
+    const transaction = database.transaction(LOCAL_IMAGE_STORE_NAME, "readwrite");
+    transaction.objectStore(LOCAL_IMAGE_STORE_NAME).delete(imageId);
+    transaction.oncomplete = resolve;
+    transaction.onerror = () => reject(transaction.error || new Error("Unable to remove the product photo."));
+    transaction.onabort = () => reject(transaction.error || new Error("Removing the product photo was cancelled."));
+  });
+}
+
+async function loadLocalCatalog() {
+  const savedCatalog = localStorage.getItem(LOCAL_CATALOG_KEY);
+  if (savedCatalog === null) return;
+
+  const parsedCatalog = JSON.parse(savedCatalog);
+  if (!Array.isArray(parsedCatalog) || parsedCatalog.some((product) =>
+    !product ||
+    (typeof product.id !== "number" && typeof product.id !== "string") ||
+    typeof product.name !== "string" ||
+    typeof product.category !== "string" ||
+    !CATEGORY_LABELS[product.category] ||
+    typeof product.description !== "string" ||
+    typeof product.image !== "string"
+  )) {
+    throw new TypeError("The saved local shop catalog is invalid.");
   }
 
-  emptyResults.style.display = "none";
-  const catLabel = currentCategory === "all" ? "all categories" : currentCategory;
-  resultsCount.textContent = `Showing ${filtered.length} of ${PRODUCTS.length} products (${catLabel})`;
+  for (const [imageId, imageUrl] of localImageUrls) {
+    URL.revokeObjectURL(imageUrl);
+    localImageUrls.delete(imageId);
+  }
+  PRODUCTS = await Promise.all(parsedCatalog.map(async (product) => {
+    if (!product.image.startsWith("local-image:")) return product;
+    const imageId = product.image.slice("local-image:".length);
+    const imageBlob = await readLocalImage(imageId);
+    if (!imageBlob) throw new Error(`The saved photo for "${product.name}" is missing.`);
+    const imageUrl = URL.createObjectURL(imageBlob);
+    localImageUrls.set(imageId, imageUrl);
+    return { ...product, image: imageUrl };
+  }));
+}
 
-  productsGrid.innerHTML = filtered.map(product => {
-    let badgeHtml = "";
-    if (product.badge === "sale") {
-      badgeHtml = `<span class="badge-tag badge-sale">${product.badgeLabel || 'Sale'}</span>`;
-    } else if (product.badge === "new") {
-      badgeHtml = `<span class="badge-tag badge-new">${product.badgeLabel || 'New'}</span>`;
-    } else if (product.badge === "popular") {
-      badgeHtml = `<span class="badge-tag badge-popular">${product.badgeLabel || 'Popular'}</span>`;
+function saveLocalCatalog() {
+  const storedCatalog = PRODUCTS.map((product) => {
+    const imageId = [...localImageUrls].find(([, imageUrl]) => imageUrl === product.image)?.[0];
+    return {
+      ...product,
+      image: imageId ? `local-image:${imageId}` : product.image
+    };
+  });
+  localStorage.setItem(LOCAL_CATALOG_KEY, JSON.stringify(storedCatalog));
+}
+
+function loadShoppingList() {
+  try {
+    const saved = localStorage.getItem("hijazi_shop_list");
+    const savedItems = saved ? JSON.parse(saved) : [];
+    if (!Array.isArray(savedItems)) {
+      throw new TypeError("Saved shopping list must be an array");
     }
 
-    const oldPriceHtml = product.oldPrice 
-      ? `<span class="old-price">$${product.oldPrice.toFixed(2)}</span>` 
-      : "";
+    shoppingList = savedItems.filter((item) =>
+      item && PRODUCTS.some((product) => String(product.id) === String(item.id))
+    ).map((item) => {
+      const product = PRODUCTS.find((entry) => String(entry.id) === String(item.id));
+      return { id: product.id, name: product.name, image: product.image, quantity: Math.max(1, Number(item.quantity) || 1) };
+    });
+  } catch (error) {
+    console.error("Unable to load the saved shopping list:", error);
+    shoppingList = [];
+  }
+}
 
+function saveShoppingList() {
+  try {
+    localStorage.setItem("hijazi_shop_list", JSON.stringify(shoppingList));
+  } catch (error) {
+    console.error("Unable to save the shopping list:", error);
+    showToast("Your list could not be saved on this device.", "error");
+  }
+}
+
+function renderProducts() {
+  const query = currentSearch.trim().toLowerCase();
+  const filtered = PRODUCTS.filter((product) => {
+    const matchesCategory = currentCategory === "all" || product.category === currentCategory;
+    const searchable = `${product.name} ${CATEGORY_LABELS[product.category] || ""} ${product.description}`.toLowerCase();
+    return matchesCategory && (!query || searchable.includes(query));
+  });
+
+  emptyResults.hidden = filtered.length !== 0;
+  productsGrid.hidden = filtered.length === 0;
+  const categoryLabel = currentCategory === "all" ? "all categories" : CATEGORY_LABELS[currentCategory];
+  resultsCount.textContent = `Showing ${filtered.length} shop photos · ${categoryLabel}`;
+  productsGrid.innerHTML = filtered.map((product) => {
+    const inList = shoppingList.some((item) => item.id === product.id);
+    const categoryName = CATEGORY_LABELS[product.category] || product.category;
     return `
-      <article class="product-card" data-id="${product.id}">
+      <article class="product-card">
         <div class="product-image-wrap">
-          ${badgeHtml}
-          <img 
-            src="${product.image}" 
-            alt="${product.name}" 
-            loading="lazy" 
-            onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
-          >
-          <button class="quick-view-overlay-btn" onclick="openQuickView(${product.id})">
-            👁️ Quick View
-          </button>
+          <span class="photo-label">${product.category === "more" ? "More finds" : "In the shop"}</span>
+          <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';">
+          <button class="quick-view-overlay-btn" type="button" onclick="openQuickView('${escapeHTML(product.id)}')">View details <span aria-hidden="true">↗</span></button>
         </div>
         <div class="product-info">
-          <div class="product-category">${product.category}</div>
-          <h3 class="product-name">${product.name}</h3>
-          <div class="product-rating">
-            <span class="stars">★</span>
-            <span><strong>${product.rating.toFixed(1)}</strong> (${product.reviewCount})</span>
-          </div>
+          <div class="product-category">${escapeHTML(categoryName)}</div>
+          <h3 class="product-name">${escapeHTML(product.name)}</h3>
+          <p class="product-description">${escapeHTML(product.description)}</p>
           <div class="product-bottom">
-            <div class="price-container">
-              <span class="current-price">$${product.price.toFixed(2)}</span>
-              ${oldPriceHtml}
-            </div>
-            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
-              <span>+ Add</span>
+            <span class="price-prompt">Ask for price</span>
+            <button class="add-to-cart-btn${inList ? " is-saved" : ""}" type="button" onclick="addToList('${escapeHTML(product.id)}')" aria-label="${inList ? "Remove " + escapeHTML(product.name) + " from" : "Add " + escapeHTML(product.name) + " to"} your list">
+              ${inList ? "✓ Saved" : "+ Add to list"}
             </button>
           </div>
         </div>
@@ -314,177 +297,107 @@ function renderProducts() {
   }).join("");
 }
 
-// ==========================================
-// 5. Shopping Cart Functionality
-// ==========================================
-function addToCart(productId, quantity = 1) {
-  const product = PRODUCTS.find(p => p.id === productId);
+function addToList(productId) {
+  const product = PRODUCTS.find((entry) => String(entry.id) === String(productId));
   if (!product) return;
 
-  const existing = cart.find(item => item.id === productId);
+  const existing = shoppingList.find((item) => String(item.id) === String(product.id));
   if (existing) {
-    existing.quantity += quantity;
+    shoppingList = shoppingList.filter((item) => String(item.id) !== String(product.id));
+    showToast(`Removed "${product.name}" from your list.`, "info");
   } else {
-    cart.push({
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      image: product.image,
-      quantity: quantity
-    });
+    shoppingList.push({ id: product.id, name: product.name, image: product.image, quantity: 1 });
+    showToast(`Saved "${product.name}" to your list.`, "success");
   }
+  saveShoppingList();
+  renderProducts();
+  updateListUI();
+}
 
-  saveCartToStorage();
-  updateCartUI();
-  showToast(`Added "${product.name}" to cart!`, "success");
+function removeFromList(productId) {
+  shoppingList = shoppingList.filter((item) => String(item.id) !== String(productId));
+  saveShoppingList();
+  renderProducts();
+  updateListUI();
 }
 
 function updateQuantity(productId, delta) {
-  const item = cart.find(i => i.id === productId);
+  const item = shoppingList.find((entry) => String(entry.id) === String(productId));
   if (!item) return;
-
   item.quantity += delta;
   if (item.quantity <= 0) {
-    removeFromCart(productId, false);
+    removeFromList(productId);
     return;
   }
-
-  saveCartToStorage();
-  updateCartUI();
+  saveShoppingList();
+  updateListUI();
 }
 
-function removeFromCart(productId, notify = true) {
-  const itemIndex = cart.findIndex(i => i.id === productId);
-  if (itemIndex > -1) {
-    const itemName = cart[itemIndex].name;
-    cart.splice(itemIndex, 1);
-    saveCartToStorage();
-    updateCartUI();
-    if (notify) {
-      showToast(`Removed "${itemName}" from cart`, "info");
-    }
-  }
+function clearList() {
+  if (shoppingList.length === 0) return;
+  shoppingList = [];
+  saveShoppingList();
+  renderProducts();
+  updateListUI();
+  showToast("Your list has been cleared.", "info");
 }
 
-function clearCart() {
-  if (cart.length === 0) return;
-  cart = [];
-  saveCartToStorage();
-  updateCartUI();
-  showToast("Your cart has been cleared", "info");
-}
+function updateListUI() {
+  const itemCount = shoppingList.reduce((total, item) => total + item.quantity, 0);
+  cartCountBadge.textContent = itemCount;
+  cartTotalItems.textContent = itemCount;
+  const isEmpty = shoppingList.length === 0;
+  cartEmptyState.hidden = !isEmpty;
+  cartItemsContainer.hidden = isEmpty;
+  cartFooter.hidden = isEmpty;
 
-function updateCartUI() {
-  const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  const shipping = subtotal > 50 || subtotal === 0 ? 0 : 9.99;
-  const grandTotal = subtotal + shipping;
-
-  // Header & Drawer count badges
-  cartCountBadge.textContent = totalCount;
-  cartTotalItems.textContent = totalCount;
-
-  // Empty cart toggle
-  if (cart.length === 0) {
-    cartEmptyState.style.display = "flex";
-    cartItemsContainer.style.display = "none";
-    cartFooter.style.display = "none";
-  } else {
-    cartEmptyState.style.display = "none";
-    cartItemsContainer.style.display = "flex";
-    cartFooter.style.display = "block";
-
-    // Render cart items
-    cartItemsContainer.innerHTML = cart.map(item => `
-      <div class="cart-item">
-        <img 
-          src="${item.image}" 
-          alt="${item.name}" 
-          class="cart-item-img"
-          onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
-        >
-        <div class="cart-item-info">
-          <h4 class="cart-item-title">${item.name}</h4>
-          <div class="cart-item-price">$${(item.price * item.quantity).toFixed(2)}</div>
-          <div class="cart-item-controls">
-            <div class="qty-control">
-              <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)" aria-label="Decrease quantity">-</button>
-              <span class="qty-display">${item.quantity}</span>
-              <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)" aria-label="Increase quantity">+</button>
-            </div>
-            <button class="cart-item-delete" onclick="removeFromCart(${item.id})">
-              🗑️ Remove
-            </button>
+  cartItemsContainer.innerHTML = shoppingList.map((item) => `
+    <article class="cart-item">
+      <img src="${escapeHTML(item.image)}" alt="" class="cart-item-img" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';">
+      <div class="cart-item-info">
+        <h4 class="cart-item-title">${escapeHTML(item.name)}</h4>
+        <span class="price-prompt">Ask for price</span>
+        <div class="cart-item-controls">
+          <div class="qty-control" aria-label="Quantity">
+            <button class="qty-btn" type="button" onclick="updateQuantity('${escapeHTML(item.id)}', -1)" aria-label="Decrease quantity">−</button>
+            <span class="qty-display">${item.quantity}</span>
+            <button class="qty-btn" type="button" onclick="updateQuantity('${escapeHTML(item.id)}', 1)" aria-label="Increase quantity">+</button>
           </div>
+          <button class="cart-item-delete" type="button" onclick="removeFromList('${escapeHTML(item.id)}')">Remove</button>
         </div>
       </div>
-    `).join("");
-
-    // Update totals
-    cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
-    cartShipping.textContent = subtotal > 50 ? "FREE" : `$${shipping.toFixed(2)}`;
-    cartTotal.textContent = `$${grandTotal.toFixed(2)}`;
-  }
+    </article>
+  `).join("");
 }
 
-// Open/Close Cart Drawer
-function openCart() {
+function openList() {
   cartDrawer.classList.add("open");
   cartBackdrop.classList.add("open");
-  document.body.style.overflow = "hidden"; // Prevent background scroll
+  document.body.style.overflow = "hidden";
 }
 
-function closeCart() {
+function closeList() {
   cartDrawer.classList.remove("open");
   cartBackdrop.classList.remove("open");
   document.body.style.overflow = "";
 }
 
-// ==========================================
-// 6. Quick View Modal
-// ==========================================
 function openQuickView(productId) {
-  const product = PRODUCTS.find(p => p.id === productId);
+  const product = PRODUCTS.find((entry) => String(entry.id) === String(productId));
   if (!product) return;
-
-  const oldPriceHtml = product.oldPrice 
-    ? `<span class="modal-old-price">$${product.oldPrice.toFixed(2)}</span>` 
-    : "";
-
+  const inList = shoppingList.some((item) => String(item.id) === String(product.id));
+  const categoryName = CATEGORY_LABELS[product.category] || product.category;
   modalBody.innerHTML = `
-    <div class="modal-img-wrap">
-      <img 
-        src="${product.image}" 
-        alt="${product.name}" 
-        onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
-      >
-    </div>
+    <div class="modal-img-wrap"><img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"></div>
     <div class="modal-details">
-      <span class="modal-category">${product.category}</span>
-      <h2 class="modal-title">${product.name}</h2>
-      <div class="product-rating" style="margin-bottom: 0.75rem;">
-        <span class="stars">★★★★★</span>
-        <span><strong>${product.rating.toFixed(1)}</strong> out of 5 (${product.reviewCount} customer reviews)</span>
-      </div>
-      <div class="modal-price-row">
-        <span class="modal-price">$${product.price.toFixed(2)}</span>
-        ${oldPriceHtml}
-      </div>
-      <p class="modal-desc">${product.description}</p>
-      
-      <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;">Key Highlights:</h4>
-      <ul class="modal-features-list">
-        ${product.features.map(f => `<li>✓ ${f}</li>`).join("")}
-      </ul>
-
-      <div style="margin-top: auto; display: flex; gap: 1rem;">
-        <button class="btn btn-primary" style="flex: 1;" onclick="addToCart(${product.id}); closeQuickView();">
-          🛍️ Add to Cart - $${product.price.toFixed(2)}
-        </button>
-      </div>
+      <span class="modal-category">${escapeHTML(categoryName)}</span>
+      <h2 class="modal-title" id="modalTitle">${escapeHTML(product.name)}</h2>
+      <p class="modal-desc">${escapeHTML(product.description)}</p>
+      <div class="detail-note"><span>✳</span><p>Ask us to confirm the current price, options and availability before ordering.</p></div>
+      <button class="btn btn-primary modal-list-btn" type="button" onclick="addToList('${escapeHTML(product.id)}'); closeQuickView();">${inList ? "Remove from my list" : "Add to my list"}</button>
+      <a class="modal-whatsapp-link" href="https://www.whatsapp.com/channel/0029Vb9JtnS002T5Bqzrsi0y" target="_blank" rel="noopener noreferrer">Visit Hijazi Shop on WhatsApp ↗</a>
     </div>
   `;
-
   quickViewBackdrop.classList.add("open");
   document.body.style.overflow = "hidden";
 }
@@ -494,178 +407,538 @@ function closeQuickView() {
   document.body.style.overflow = "";
 }
 
-// ==========================================
-// 7. Checkout Process Simulation
-// ==========================================
-function handleCheckout() {
-  if (cart.length === 0) return;
-
-  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  const shipping = subtotal > 50 ? 0 : 9.99;
-  const total = subtotal + shipping;
-  const randomOrder = Math.floor(10000 + Math.random() * 90000);
-
-  orderNumber.textContent = randomOrder;
-  checkoutOrderSummary.innerHTML = `
-    <div class="order-summary-row">
-      <span>Total Items:</span>
-      <span>${cart.reduce((s, i) => s + i.quantity, 0)} units</span>
-    </div>
-    <div class="order-summary-row">
-      <span>Subtotal:</span>
-      <span>$${subtotal.toFixed(2)}</span>
-    </div>
-    <div class="order-summary-row">
-      <span>Shipping:</span>
-      <span>${shipping === 0 ? "FREE" : "$" + shipping.toFixed(2)}</span>
-    </div>
-    <div class="order-summary-row total-row">
-      <span>Total Paid:</span>
-      <span>$${total.toFixed(2)}</span>
-    </div>
-  `;
-
-  // Close drawer, clear cart, open order confirmed modal
-  closeCart();
-  cart = [];
-  saveCartToStorage();
-  updateCartUI();
-
-  checkoutBackdrop.classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-
-function closeCheckoutModal() {
-  checkoutBackdrop.classList.remove("open");
-  document.body.style.overflow = "";
-}
-
-// ==========================================
-// 8. Toast Notifications
-// ==========================================
 function showToast(message, type = "info") {
   const toast = document.createElement("div");
   toast.className = `toast toast-${type}`;
-  
-  let icon = "ℹ️";
-  if (type === "success") icon = "✅";
-  if (type === "error") icon = "⚠️";
-
-  toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+  toast.textContent = message;
   toastContainer.appendChild(toast);
-
-  setTimeout(() => {
-    toast.style.opacity = "0";
-    toast.style.transform = "translateY(10px)";
-    toast.style.transition = "all 0.3s ease";
-    setTimeout(() => {
-      if (toast.parentNode) {
-        toast.parentNode.removeChild(toast);
-      }
-    }, 300);
+  window.setTimeout(() => {
+    toast.remove();
   }, 3000);
 }
 
-// ==========================================
-// 9. Event Listeners Setup
-// ==========================================
-function initEvents() {
-  // Category Pill Filters
-  categoryFilters.addEventListener("click", (e) => {
-    if (e.target.classList.contains("filter-pill")) {
-      categoryFilters.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
-      e.target.classList.add("active");
-      currentCategory = e.target.getAttribute("data-category");
-      renderProducts();
-    }
-  });
+function initializeSupabase() {
+  const config = window.HIJAZI_SUPABASE_CONFIG;
+  if (!config || !config.url || config.url.includes("YOUR_SUPABASE") || !config.anonKey || config.anonKey.includes("YOUR_SUPABASE")) {
+    return false;
+  }
+  if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    console.error("Supabase's browser library did not load.");
+    return false;
+  }
 
-  // Search Input Filter
-  searchInput.addEventListener("input", (e) => {
-    currentSearch = e.target.value;
-    clearSearchBtn.style.display = currentSearch ? "block" : "none";
+  try {
+    supabaseClient = window.supabase.createClient(config.url, config.anonKey);
+    refreshCloudCatalog();
+    return true;
+  } catch (error) {
+    console.error("Unable to initialize the shared catalog:", error);
+    return false;
+  }
+}
+
+function mapCloudProduct(record) {
+  const storageResult = record.image_path
+    ? supabaseClient.storage.from("hijazi-products").getPublicUrl(record.image_path)
+    : null;
+  const numericId = /^\d+$/.test(record.id) ? Number(record.id) : record.id;
+  return {
+    id: numericId,
+    name: record.name,
+    category: record.category,
+    description: record.description,
+    image: storageResult ? storageResult.data.publicUrl : record.image_url
+  };
+}
+
+async function refreshCloudCatalog() {
+  if (!supabaseClient) return false;
+  try {
+    const { data: state, error: stateError } = await supabaseClient
+      .from("shop_catalog_state")
+      .select("initialized")
+      .eq("id", true)
+      .single();
+    if (stateError) throw stateError;
+    cloudCatalogInitialized = state.initialized;
+
+    if (cloudCatalogInitialized) {
+      const { data, error } = await supabaseClient
+        .from("shop_products")
+        .select("id, name, category, description, image_url, image_path, created_at")
+        .order("created_at", { ascending: true });
+      if (error) throw error;
+      PRODUCTS = data.map(mapCloudProduct);
+      loadShoppingList();
+      saveShoppingList();
+      renderProducts();
+      updateListUI();
+    }
+    return true;
+  } catch (error) {
+    console.error("Unable to load the shared catalog:", error);
+    showToast("The shared catalog could not be loaded. Check the Supabase setup.", "error");
+    if (!adminBackdrop.hidden) {
+      adminStatus.textContent = `The shared catalog could not be loaded: ${error.message}`;
+    }
+    return false;
+  }
+}
+
+function openAdminPanel() {
+  adminBackdrop.hidden = false;
+  document.body.style.overflow = "hidden";
+  if (!supabaseClient) {
+    adminLoginForm.hidden = true;
+    adminSignedIn.hidden = false;
+    adminAccountLabel.textContent = "Local browser manager (no sign-in)";
+    adminStatus.textContent = "Local mode: changes are saved only in this browser on this device. These controls are not securely admin-only and products will not sync to visitors or other devices.";
+    importCatalogBtn.hidden = true;
+    adminProductForm.hidden = false;
+    adminProductManagement.hidden = false;
+    refreshLocalAdminProducts();
+    return;
+  }
+  adminLoginForm.hidden = false;
+  adminSignedIn.hidden = true;
+  adminStatus.textContent = "Sign in with your authorized administrator account.";
+  supabaseClient.auth.getSession().then(({ data, error }) => {
+    if (error) throw error;
+    if (data.session) return verifyAdmin(data.session.user);
+    adminLoginForm.hidden = false;
+    adminSignedIn.hidden = true;
+  }).catch((error) => {
+    console.error("Unable to check the administrator session:", error);
+    adminStatus.textContent = `Could not check the sign-in session: ${error.message}`;
+  });
+}
+
+function closeAdminPanel() {
+  adminBackdrop.hidden = true;
+  document.body.style.overflow = "";
+}
+
+async function verifyAdmin(user) {
+  const { data, error } = await supabaseClient
+    .from("shop_admins")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) {
+    await supabaseClient.auth.signOut();
+    adminUser = null;
+    adminLoginForm.hidden = false;
+    adminSignedIn.hidden = true;
+    adminStatus.textContent = "This account is not authorized to manage the shop.";
+    return;
+  }
+  adminUser = user;
+  adminLoginForm.hidden = true;
+  adminSignedIn.hidden = false;
+  adminAccountLabel.textContent = `Signed in as ${user.email}`;
+  adminStatus.textContent = "You are signed in as an authorized shop administrator.";
+  await refreshAdminProducts();
+}
+
+async function refreshAdminProducts() {
+  if (!adminUser) return false;
+  const loaded = await refreshCloudCatalog();
+  if (!loaded) return false;
+  importCatalogBtn.hidden = cloudCatalogInitialized;
+  adminProductForm.hidden = !cloudCatalogInitialized;
+  adminProductManagement.hidden = !cloudCatalogInitialized;
+
+  if (!cloudCatalogInitialized) {
+    adminCatalogStatus.textContent = "The shared catalog is not set up yet. Publish the current photo listings to manage them here.";
+    return true;
+  }
+  adminCatalogStatus.textContent = `${PRODUCTS.length} products in the shared catalog.`;
+  adminProductList.innerHTML = PRODUCTS.length
+    ? PRODUCTS.map((product) => `
+      <li>
+        <span>${escapeHTML(product.name)}<small>${escapeHTML(CATEGORY_LABELS[product.category] || product.category)}</small></span>
+        <button class="btn btn-secondary admin-remove-btn" type="button" data-remove-product="${escapeHTML(product.id)}">Remove</button>
+      </li>
+    `).join("")
+    : "<li class=\"admin-empty-list\">No products in the shared catalog.</li>";
+  return true;
+}
+
+function refreshLocalAdminProducts() {
+  adminCatalogStatus.textContent = localCatalogError
+    ? `Local catalog could not be loaded: ${localCatalogError}`
+    : `${PRODUCTS.length} products saved in this browser only.`;
+  adminProductForm.hidden = Boolean(localCatalogError);
+  adminProductList.innerHTML = localCatalogError
+    ? "<li class=\"admin-empty-list\">Product changes are disabled until the saved catalog can be read.</li>"
+    : PRODUCTS.length
+    ? PRODUCTS.map((product) => `
+      <li>
+        <span>${escapeHTML(product.name)}<small>${escapeHTML(CATEGORY_LABELS[product.category] || product.category)}</small></span>
+        <button class="btn btn-secondary admin-remove-btn" type="button" data-remove-product="${escapeHTML(product.id)}">Remove</button>
+      </li>
+    `).join("")
+    : "<li class=\"admin-empty-list\">No products in the local catalog.</li>";
+}
+
+async function publishPhotoCatalog() {
+  if (!adminUser || cloudCatalogInitialized) return;
+  const confirmed = window.confirm(
+    `Publish all ${PHOTO_CATALOG_DRAFTS.length} current photo listings to the shared shop catalog? This adds the listings without prices or stock claims.`
+  );
+  if (!confirmed) return;
+
+  importCatalogBtn.disabled = true;
+  adminCatalogStatus.textContent = "Publishing the photo listings...";
+  try {
+    const draftRows = PHOTO_CATALOG_DRAFTS.map((product) => ({
+      id: String(product.id),
+      name: product.name,
+      category: product.category,
+      description: product.description,
+      image_url: product.image,
+      image_path: null
+    }));
+    const { error: insertError } = await supabaseClient
+      .from("shop_products")
+      .upsert(draftRows, { onConflict: "id", ignoreDuplicates: true });
+    if (insertError) throw insertError;
+
+    const { error: stateError } = await supabaseClient
+      .from("shop_catalog_state")
+      .update({ initialized: true })
+      .eq("id", true);
+    if (stateError) throw stateError;
+    const refreshed = await refreshAdminProducts();
+    if (!refreshed) {
+      adminCatalogStatus.textContent = "The photo listings were published, but the catalog could not be refreshed.";
+      return;
+    }
+    showToast("The photo listings are now in the shared catalog.", "success");
+  } catch (error) {
+    console.error("Unable to publish the photo listings:", error);
+    adminCatalogStatus.textContent = `The photo listings could not be published: ${error.message}`;
+  } finally {
+    importCatalogBtn.disabled = false;
+  }
+}
+
+async function addCloudProduct(event) {
+  event.preventDefault();
+  if (!supabaseClient) {
+    await addLocalProduct();
+    return;
+  }
+  if (!adminUser || !cloudCatalogInitialized) return;
+  const name = document.getElementById("newProductName").value.trim();
+  const category = document.getElementById("newProductCategory").value;
+  const description = document.getElementById("newProductDescription").value.trim();
+  const imageFile = document.getElementById("newProductImage").files[0];
+  if (!name || !description) {
+    adminCatalogStatus.textContent = "Enter a product name and description before adding it.";
+    return;
+  }
+  if (!imageFile || !["image/jpeg", "image/png", "image/webp"].includes(imageFile.type) || imageFile.size > 10 * 1024 * 1024) {
+    adminCatalogStatus.textContent = "Choose a JPG, PNG or WebP photo smaller than 10 MB.";
+    return;
+  }
+  if (!window.confirm(`Add "${name}" to the shared shop catalog?`)) return;
+
+  const submitButton = adminProductForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  adminCatalogStatus.textContent = "Uploading the product photo...";
+  let imagePath = null;
+  try {
+    const safeFileName = imageFile.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+    imagePath = `${adminUser.id}/${crypto.randomUUID()}-${safeFileName}`;
+    const { error: uploadError } = await supabaseClient
+      .storage.from("hijazi-products")
+      .upload(imagePath, imageFile, { contentType: imageFile.type, upsert: false });
+    if (uploadError) throw uploadError;
+
+    const { error: insertError } = await supabaseClient
+      .from("shop_products")
+      .insert({
+        id: crypto.randomUUID(),
+        name,
+        category,
+        description,
+        image_path: imagePath
+      });
+    if (insertError) throw insertError;
+
+    adminProductForm.reset();
+    await refreshAdminProducts();
+    showToast(`Added "${name}" to the shop.`, "success");
+  } catch (error) {
+    console.error("Unable to add the product:", error);
+    adminCatalogStatus.textContent = `The product could not be added: ${error.message}`;
+    if (imagePath) {
+      try {
+        const { error: cleanupError } = await supabaseClient.storage.from("hijazi-products").remove([imagePath]);
+        if (cleanupError) console.error("Unable to clean up the unused product photo:", cleanupError);
+      } catch (cleanupError) {
+        console.error("Unable to clean up the unused product photo:", cleanupError);
+      }
+    }
+  } finally {
+    submitButton.disabled = false;
+  }
+}
+
+async function addLocalProduct() {
+  if (localCatalogError) return;
+  const name = document.getElementById("newProductName").value.trim();
+  const category = document.getElementById("newProductCategory").value;
+  const description = document.getElementById("newProductDescription").value.trim();
+  const imageFile = document.getElementById("newProductImage").files[0];
+  if (!name || !description) {
+    adminCatalogStatus.textContent = "Enter a product name and description before adding it.";
+    return;
+  }
+  if (!imageFile || !["image/jpeg", "image/png", "image/webp"].includes(imageFile.type) || imageFile.size > 10 * 1024 * 1024) {
+    adminCatalogStatus.textContent = "Choose a JPG, PNG or WebP photo smaller than 10 MB.";
+    return;
+  }
+  if (!window.confirm(`Add "${name}" to this browser's local shop catalog? Other devices will not see this change.`)) return;
+
+  const submitButton = adminProductForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  adminCatalogStatus.textContent = "Saving the product in this browser...";
+  const imageId = `local-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  let imageStored = false;
+  const previousProducts = PRODUCTS;
+  try {
+    await storeLocalImage(imageId, imageFile);
+    imageStored = true;
+    PRODUCTS = [...PRODUCTS, {
+      id: imageId,
+      name,
+      category,
+      description,
+      image: `local-image:${imageId}`
+    }];
+    saveLocalCatalog();
+    const imageUrl = URL.createObjectURL(imageFile);
+    localImageUrls.set(imageId, imageUrl);
+    PRODUCTS[PRODUCTS.length - 1].image = imageUrl;
+    adminProductForm.reset();
+    renderProducts();
+    refreshLocalAdminProducts();
+    showToast(`Added "${name}" to this browser's catalog.`, "success");
+  } catch (error) {
+    PRODUCTS = previousProducts;
+    console.error("Unable to save the local product:", error);
+    adminCatalogStatus.textContent = `The product could not be saved in this browser: ${error.message}`;
+    if (imageStored) {
+      try {
+        await removeLocalImage(imageId);
+      } catch (cleanupError) {
+        console.error("Unable to clean up the unsaved local product photo:", cleanupError);
+      }
+    }
+  } finally {
+    submitButton.disabled = false;
+  }
+}
+
+async function removeCloudProduct(productId) {
+  if (!supabaseClient) {
+    await removeLocalProduct(productId);
+    return;
+  }
+  if (!adminUser) return;
+  const product = PRODUCTS.find((entry) => String(entry.id) === String(productId));
+  if (!product || !window.confirm(`Remove "${product.name}" from the shared shop catalog?`)) return;
+  adminCatalogStatus.textContent = `Removing "${product.name}"...`;
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("shop_products")
+      .delete()
+      .eq("id", String(productId))
+      .select("id, image_path")
+      .single();
+    if (error) throw error;
+
+    let photoCleanupFailed = false;
+    if (data.image_path) {
+      try {
+        const { error: cleanupError } = await supabaseClient.storage.from("hijazi-products").remove([data.image_path]);
+        if (cleanupError) {
+          console.error("The product was removed, but its photo could not be deleted:", cleanupError);
+          photoCleanupFailed = true;
+        }
+      } catch (cleanupError) {
+        console.error("The product was removed, but its photo could not be deleted:", cleanupError);
+        photoCleanupFailed = true;
+      }
+    }
+    await refreshAdminProducts();
+    showToast(photoCleanupFailed ? "Product removed; its photo could not be cleaned up." : `Removed "${product.name}" from the shop.`, photoCleanupFailed ? "error" : "success");
+  } catch (error) {
+    console.error("Unable to remove the product:", error);
+    adminCatalogStatus.textContent = `The product could not be removed: ${error.message}`;
+  }
+}
+
+async function removeLocalProduct(productId) {
+  if (localCatalogError) return;
+  const product = PRODUCTS.find((entry) => String(entry.id) === String(productId));
+  if (!product || !window.confirm(`Remove "${product.name}" from this browser's local shop catalog? Other devices will not be affected.`)) return;
+
+  const previousProducts = PRODUCTS;
+  PRODUCTS = PRODUCTS.filter((entry) => String(entry.id) !== String(productId));
+  try {
+    saveLocalCatalog();
+  } catch (error) {
+    PRODUCTS = previousProducts;
+    console.error("Unable to update the local catalog:", error);
+    adminCatalogStatus.textContent = `The product could not be removed: ${error.message}`;
+    return;
+  }
+
+  shoppingList = shoppingList.filter((item) => String(item.id) !== String(productId));
+  saveShoppingList();
+  renderProducts();
+  updateListUI();
+  refreshLocalAdminProducts();
+
+  const imageEntry = [...localImageUrls].find(([, imageUrl]) => imageUrl === product.image);
+  if (imageEntry) {
+    const [imageId, imageUrl] = imageEntry;
+    URL.revokeObjectURL(imageUrl);
+    localImageUrls.delete(imageId);
+    try {
+      await removeLocalImage(imageId);
+    } catch (error) {
+      console.error("The product was removed, but its local photo could not be deleted:", error);
+      adminCatalogStatus.textContent = `The product was removed, but its saved photo could not be deleted: ${error.message}`;
+    }
+  }
+  showToast(`Removed "${product.name}" from this browser's catalog.`, "success");
+}
+
+function resetFilters() {
+  searchInput.value = "";
+  currentSearch = "";
+  clearSearchBtn.hidden = true;
+  currentCategory = "all";
+  categoryFilters.querySelectorAll(".filter-pill").forEach((pill) => {
+    pill.classList.toggle("active", pill.dataset.category === "all");
+  });
+  renderProducts();
+}
+
+function initEvents() {
+  categoryFilters.addEventListener("click", (event) => {
+    const pill = event.target.closest(".filter-pill");
+    if (!pill) return;
+    categoryFilters.querySelectorAll(".filter-pill").forEach((item) => item.classList.remove("active"));
+    pill.classList.add("active");
+    currentCategory = pill.dataset.category;
     renderProducts();
   });
 
+  searchInput.addEventListener("input", () => {
+    currentSearch = searchInput.value;
+    clearSearchBtn.hidden = !currentSearch;
+    renderProducts();
+  });
   clearSearchBtn.addEventListener("click", () => {
     searchInput.value = "";
     currentSearch = "";
-    clearSearchBtn.style.display = "none";
+    clearSearchBtn.hidden = true;
     renderProducts();
+    searchInput.focus();
   });
-
-  resetFilterBtn.addEventListener("click", () => {
-    searchInput.value = "";
-    currentSearch = "";
-    clearSearchBtn.style.display = "none";
-    currentCategory = "all";
-    categoryFilters.querySelectorAll(".filter-pill").forEach(p => {
-      p.classList.toggle("active", p.getAttribute("data-category") === "all");
-    });
-    renderProducts();
-  });
-
-  // Cart Drawer Events
-  openCartBtn.addEventListener("click", openCart);
-  closeCartBtn.addEventListener("click", closeCart);
-  cartBackdrop.addEventListener("click", closeCart);
-  clearCartBtn.addEventListener("click", clearCart);
+  resetFilterBtn.addEventListener("click", resetFilters);
+  openCartBtn.addEventListener("click", openList);
+  closeCartBtn.addEventListener("click", closeList);
+  cartBackdrop.addEventListener("click", closeList);
+  clearCartBtn.addEventListener("click", clearList);
   startShoppingBtn.addEventListener("click", () => {
-    closeCart();
+    closeList();
     document.getElementById("products").scrollIntoView({ behavior: "smooth" });
   });
-  checkoutBtn.addEventListener("click", handleCheckout);
-
-  // Quick View Modal Events
   closeModalBtn.addEventListener("click", closeQuickView);
-  quickViewBackdrop.addEventListener("click", (e) => {
-    if (e.target === quickViewBackdrop) closeQuickView();
+  quickViewBackdrop.addEventListener("click", (event) => {
+    if (event.target === quickViewBackdrop) closeQuickView();
   });
 
-  // Checkout Modal Events
-  finishCheckoutBtn.addEventListener("click", closeCheckoutModal);
-  checkoutBackdrop.addEventListener("click", (e) => {
-    if (e.target === checkoutBackdrop) closeCheckoutModal();
-  });
-
-  // Keyboard shortcut: Escape to close drawer and modals
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closeCart();
-      closeQuickView();
-      closeCheckoutModal();
-    }
-  });
-
-  // Mobile menu toggle
   mobileMenuBtn.addEventListener("click", () => {
-    navLinks.classList.toggle("mobile-open");
+    const isOpen = navLinks.classList.toggle("mobile-open");
+    mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
   });
-
-  // Close mobile menu when a navigation link is clicked
-  navLinks.querySelectorAll(".nav-link").forEach(link => {
+  navLinks.querySelectorAll(".nav-link").forEach((link) => {
     link.addEventListener("click", () => {
       navLinks.classList.remove("mobile-open");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
     });
   });
-
-  // Newsletter form submission
-  newsletterForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = newsletterEmail.value.trim();
-    if (email) {
-      showToast(`Thank you for subscribing (${email})! Check your inbox for 15% off.`, "success");
-      newsletterEmail.value = "";
+  openAdminBtn.addEventListener("click", openAdminPanel);
+  closeAdminBtn.addEventListener("click", closeAdminPanel);
+  adminBackdrop.addEventListener("click", (event) => {
+    if (event.target === adminBackdrop) closeAdminPanel();
+  });
+  adminLoginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!supabaseClient) return;
+    adminStatus.textContent = "Signing in...";
+    try {
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: document.getElementById("adminEmail").value.trim(),
+        password: document.getElementById("adminPassword").value
+      });
+      if (error) throw error;
+      await verifyAdmin(data.user);
+    } catch (error) {
+      console.error("Administrator sign-in or verification failed:", error);
+      adminStatus.textContent = `Sign-in or administrator verification failed: ${error.message}`;
+    }
+  });
+  adminSignOutBtn.addEventListener("click", async () => {
+    try {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) throw error;
+      adminUser = null;
+      adminLoginForm.hidden = false;
+      adminSignedIn.hidden = true;
+      adminStatus.textContent = "You have signed out.";
+    } catch (error) {
+      console.error("Unable to sign out the administrator:", error);
+      adminCatalogStatus.textContent = `Sign-out failed: ${error.message}`;
+    }
+  });
+  importCatalogBtn.addEventListener("click", publishPhotoCatalog);
+  adminProductForm.addEventListener("submit", addCloudProduct);
+  adminProductList.addEventListener("click", (event) => {
+    const removeButton = event.target.closest("[data-remove-product]");
+    if (removeButton) removeCloudProduct(removeButton.dataset.removeProduct);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeList();
+      closeQuickView();
+      closeAdminPanel();
     }
   });
 }
 
-// ==========================================
-// 10. Initialization
-// ==========================================
-document.addEventListener("DOMContentLoaded", () => {
-  loadCartFromStorage();
+document.addEventListener("DOMContentLoaded", async () => {
   initEvents();
+  const usingCloudCatalog = initializeSupabase();
+  if (!usingCloudCatalog) {
+    try {
+      await loadLocalCatalog();
+    } catch (error) {
+      localCatalogError = error.message;
+      console.error("Unable to load the local catalog:", error);
+      showToast("The saved local catalog could not be loaded. Product management is paused.", "error");
+    }
+  }
+  loadShoppingList();
   renderProducts();
-  updateCartUI();
+  updateListUI();
 });
