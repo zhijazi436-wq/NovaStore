@@ -1,69 +1,69 @@
 const PHOTO_DETAILS = [
-  { name: "Alphabet & shape learning board", category: "toys", description: "Colorful letters and shapes for playful early learning." },
-  { name: "Children's learning books & activity sets", category: "stationery", description: "Bright books and activities for curious young learners." },
-  { name: "Dolls, pretend play & hair accessories", category: "toys", description: "A cheerful mix of dolls, pretend-play toys and little accessories." },
-  { name: "Hair clips, pins & party supplies", category: "party", description: "A colorful selection of small accessories and celebration extras." },
-  { name: "Necklaces, hair clips & accessories", category: "accessories", description: "Browse the photo for jewelry and everyday accessory finds." },
-  { name: "Colorful balls & outdoor play toys", category: "toys", description: "Bright toys for active play and outdoor fun." },
-  { name: "Craft, stationery & everyday tools", category: "stationery", description: "A handy mix of school, craft and everyday essentials." },
-  { name: "Drinks, sweets & little treats", category: "sweets", description: "A few of the treats and drinks shown in the shop photos." },
-  { name: "Pens, notebooks & school essentials", category: "stationery", description: "Useful supplies for school, homework and creative projects." },
-  { name: "Chess, UNO & family board games", category: "toys", description: "Classic games to bring everyone together around the table." },
-  { name: "Decorative clocks & home essentials", category: "everyday", description: "A look at clocks and useful everyday items in the shop." },
-  { name: "Water toys & colorful play balls", category: "toys", description: "Playtime picks for little ones; ask us about the options." },
-  { name: "Pendant necklaces", category: "accessories", description: "Decorative pendant necklaces in different styles." },
-  { name: "Eyelash tools & stainless-steel clips", category: "accessories", description: "Beauty accessories shown in the product photo." },
-  { name: "Colorful modeling dough", category: "toys", description: "A bright assortment for hands-on creative play." },
-  { name: "Delicate pendant necklaces", category: "accessories", description: "Take a closer look at the necklace designs in the photo." },
-  { name: "2-in-1 tabletop basketball game", category: "toys", description: "A compact basketball game for friendly play at home." },
-  { name: "Tabletop football game", category: "toys", description: "A family-style table football game for game night." },
-  { name: "Colorful board game", category: "toys", description: "A playful tabletop game; ask us for details." },
-  { name: "Spider-Man figure & launcher set", category: "toys", description: "A superhero-themed play set marked for ages 3+." },
-  { name: "Mini pull-back vehicle set", category: "toys", description: "A colorful multi-vehicle set with cars and emergency vehicles." },
-  { name: "Character clocks & picture frames", category: "everyday", description: "Fun character designs for a child's room or a small gift." },
-  { name: "Children's 2-in-1 shampoo & conditioner", category: "everyday", description: "Children's hair-care bottles shown in the shop photo." },
-  { name: "Party favor sets", category: "party", description: "Ready-to-go themed favors for birthdays and celebrations." },
-  { name: "Children's sewing machine play set", category: "toys", description: "A pretend-play sewing machine set shown in the photo." },
-  { name: "Happy Family dress-up play set", category: "toys", description: "A pretend-play set with a toy iron and sewing machine." },
-  { name: "40-piece die-cast car set", category: "toys", description: "A collection of small die-cast cars, marked for ages 3+." },
-  { name: "Early-learning games & activity toys", category: "toys", description: "A photo selection of colorful educational games and toys." },
-  { name: "Colored pencils & creative stationery", category: "stationery", description: "Coloring supplies for schoolwork and art time." },
-  { name: "Calculators, pens & school supplies", category: "stationery", description: "School and desk essentials shown together in the display." },
-  { name: "Tissues, notebooks & paper goods", category: "everyday", description: "A practical mix of paper goods and everyday stationery." },
-  { name: "Chocolate bars, biscuits & sweets", category: "sweets", description: "A selection of well-known sweet treats from the shop shelf." },
-  { name: "Notebooks & copy paper", category: "stationery", description: "Paper supplies for notes, homework and everyday use." },
-  { name: "Remote-control model cars", category: "toys", description: "Model vehicles shown in the shop photo; ask about available colors." },
-  { name: "Hello Kitty ride-on toy car", category: "toys", description: "A pink character-themed toy car shown in the photo." },
-  { name: "Children's interest play set", category: "toys", description: "A pretend-play kit with colorful accessories for imaginative play." },
-  { name: "Colorful play balls", category: "toys", description: "Bright balls for playtime; ask us about sizes and designs." },
-  { name: "Flower hair clips & claw clips", category: "accessories", description: "Decorative flower clips and everyday hair claws." },
-  { name: "Everyday socks", category: "accessories", description: "A selection of socks in assorted colors and styles." },
-  { name: "Party decorations & celebration extras", category: "party", description: "Browse the photo for small party and gift-ready supplies." },
-  { name: "Calculator, glue & school essentials", category: "stationery", description: "Desk and classroom supplies shown in the store display." },
-  { name: "Toy cars, balloons & little surprises", category: "toys", description: "A look at some of the toys and small gifts in the shop." },
-  { name: "Remote-control graffiti car", category: "toys", description: "A remote-control car with a colorful graffiti-style design." },
-  { name: "Fire truck & rescue vehicle set", category: "toys", description: "A toy fire transporter with rescue vehicles and accessories." },
-  { name: "Children's doctor kit", category: "toys", description: "A pretend-play medical kit in a handy carry case." },
-  { name: "Happy Family dollhouse set", category: "toys", description: "A dollhouse play set with dolls and miniature furniture." },
-  { name: "Pink toy microphone", category: "toys", description: "A playful microphone toy shown in its box." },
-  { name: "Mini home appliances play set", category: "toys", description: "A pretend-play set with miniature home appliances." },
-  { name: "Kitchen & home pretend-play set", category: "toys", description: "A colorful toy set for make-believe cooking and home play." }
+  { name: "لوحة تعليم الحروف والأشكال", category: "toys", description: "حروف وأشكال ملونة للتعلم واللعب في سنوات الطفولة الأولى." },
+  { name: "كتب تعليمية وأنشطة للأطفال", category: "stationery", description: "كتب وأنشطة ممتعة للأطفال محبي الاستكشاف." },
+  { name: "دمى وألعاب تمثيل وإكسسوارات شعر", category: "toys", description: "تشكيلة مرحة من الدمى وألعاب التمثيل وإكسسوارات الأطفال." },
+  { name: "مشابك شعر ودبابيس ولوازم حفلات", category: "party", description: "تشكيلة ملونة من الإكسسوارات الصغيرة ولوازم الاحتفال." },
+  { name: "قلادات ومشابك شعر وإكسسوارات", category: "accessories", description: "تصفحوا الصورة لاكتشاف القلادات وإكسسوارات الاستخدام اليومي." },
+  { name: "كرات ملونة وألعاب خارجية", category: "toys", description: "ألعاب ملونة للحركة والمرح في الهواء الطلق." },
+  { name: "أدوات أشغال يدوية وقرطاسية", category: "stationery", description: "تشكيلة عملية من لوازم المدرسة والأشغال اليدوية والاستخدام اليومي." },
+  { name: "مشروبات وحلويات ووجبات خفيفة", category: "sweets", description: "بعض المشروبات والحلويات الظاهرة في صور المتجر." },
+  { name: "أقلام ودفاتر ولوازم مدرسية", category: "stationery", description: "مستلزمات مفيدة للدراسة والواجبات والأنشطة الإبداعية." },
+  { name: "شطرنج وأونو وألعاب لوحية عائلية", category: "toys", description: "ألعاب كلاسيكية تجمع أفراد العائلة حول طاولة اللعب." },
+  { name: "ساعات زينة ومستلزمات منزلية", category: "everyday", description: "تعرفوا على الساعات وبعض المستلزمات اليومية في المتجر." },
+  { name: "ألعاب مائية وكرات ملونة", category: "toys", description: "خيارات مرحة للصغار؛ اسألونا عن الأنواع المتوفرة." },
+  { name: "قلادات بتعليقة", category: "accessories", description: "قلادات مزينة بتعليقات وتصاميم متنوعة." },
+  { name: "أدوات رموش ومشابك من الستانلس ستيل", category: "accessories", description: "إكسسوارات للعناية الشخصية ظاهرة في صورة المنتج." },
+  { name: "عجينة تشكيل ملونة", category: "toys", description: "تشكيلة زاهية للعب الإبداعي وصنع الأشكال." },
+  { name: "قلادات بتصاميم ناعمة", category: "accessories", description: "ألقوا نظرة عن قرب على تصاميم القلادات في الصورة." },
+  { name: "لعبة كرة سلة مكتبية ٢ في ١", category: "toys", description: "لعبة كرة سلة صغيرة للتنافس والمرح في المنزل." },
+  { name: "لعبة كرة قدم للطاولة", category: "toys", description: "لعبة كرة قدم عائلية مناسبة لأمسيات اللعب." },
+  { name: "لعبة لوحية ملونة", category: "toys", description: "لعبة مرحة للطاولة؛ اسألونا لمزيد من التفاصيل." },
+  { name: "مجسم سبايدر مان مع قاذف", category: "toys", description: "مجموعة لعب بطابع الأبطال الخارقين ومناسبة للأعمار من ٣ سنوات فأكثر." },
+  { name: "مجموعة مركبات صغيرة تعمل بالسحب", category: "toys", description: "مجموعة ملونة من السيارات ومركبات الطوارئ الصغيرة." },
+  { name: "ساعات وإطارات صور بشخصيات محبوبة", category: "everyday", description: "تصاميم مرحة لغرفة الأطفال أو لتقديمها كهدية صغيرة." },
+  { name: "شامبو وبلسم للأطفال ٢ في ١", category: "everyday", description: "عبوات للعناية بشعر الأطفال ظاهرة في صورة المتجر." },
+  { name: "مجموعات توزيعات للحفلات", category: "party", description: "توزيعات جاهزة بطابع مميز لأعياد الميلاد والاحتفالات." },
+  { name: "لعبة ماكينة خياطة للأطفال", category: "toys", description: "مجموعة لعب تمثيلي لماكينة خياطة كما تظهر في الصورة." },
+  { name: "مجموعة تنكر وتمثيل عائلية", category: "toys", description: "مجموعة لعب تمثيلي تضم مكواة وماكينة خياطة للأطفال." },
+  { name: "مجموعة ٤٠ سيارة معدنية", category: "toys", description: "مجموعة سيارات معدنية صغيرة، موصى بها للأعمار من ٣ سنوات فأكثر." },
+  { name: "ألعاب تعليمية وأنشطة للأطفال", category: "toys", description: "تشكيلة مصورة من الألعاب والأنشطة التعليمية الملونة." },
+  { name: "أقلام تلوين وقرطاسية إبداعية", category: "stationery", description: "مستلزمات تلوين للمدرسة ووقت الرسم." },
+  { name: "آلات حاسبة وأقلام ولوازم مدرسية", category: "stationery", description: "مستلزمات الدراسة والمكتب كما تظهر في العرض." },
+  { name: "مناديل ودفاتر ومستلزمات ورقية", category: "everyday", description: "تشكيلة عملية من المستلزمات الورقية والقرطاسية اليومية." },
+  { name: "ألواح شوكولاتة وبسكويت وحلويات", category: "sweets", description: "تشكيلة من الحلويات المعروفة على رف المتجر." },
+  { name: "دفاتر وورق تصوير", category: "stationery", description: "مستلزمات ورقية للملاحظات والواجبات والاستخدام اليومي." },
+  { name: "سيارات مجسمة بالتحكم عن بُعد", category: "toys", description: "سيارات مجسمة كما تظهر في صورة المتجر؛ اسألونا عن الألوان المتوفرة." },
+  { name: "سيارة ركوب للأطفال بتصميم هيلو كيتي", category: "toys", description: "سيارة لعب وردية للأطفال بتصميم شخصية محبوبة." },
+  { name: "مجموعة ألعاب تمثيل للأطفال", category: "toys", description: "مجموعة لعب تمثيلي مع إكسسوارات ملونة لابتكار القصص." },
+  { name: "كرات لعب ملونة", category: "toys", description: "كرات زاهية لوقت اللعب؛ اسألونا عن الأحجام والتصاميم." },
+  { name: "مشابك شعر بالزهور ومشابك كبيرة", category: "accessories", description: "مشابك شعر مزينة بالزهور ومشابك عملية للاستخدام اليومي." },
+  { name: "جوارب للاستخدام اليومي", category: "accessories", description: "تشكيلة من الجوارب بألوان وتصاميم متنوعة." },
+  { name: "زينة حفلات ولمسات احتفالية", category: "party", description: "تصفحوا الصورة لاكتشاف لوازم الحفلات والهدايا الصغيرة." },
+  { name: "آلة حاسبة وغراء ولوازم مدرسية", category: "stationery", description: "مستلزمات للمكتب والصف الدراسي كما تظهر في العرض." },
+  { name: "سيارات ألعاب وبالونات ومفاجآت صغيرة", category: "toys", description: "ألقوا نظرة على بعض الألعاب والهدايا الصغيرة في المتجر." },
+  { name: "سيارة تحكم عن بُعد بتصميم ملون", category: "toys", description: "سيارة تعمل بالتحكم عن بُعد بتصميم ملون." },
+  { name: "شاحنة إطفاء ومجموعة مركبات إنقاذ", category: "toys", description: "شاحنة ألعاب مع مركبات إنقاذ وإكسسوارات." },
+  { name: "مجموعة طبيب للأطفال", category: "toys", description: "مجموعة لعب طبيب للأطفال داخل حقيبة عملية." },
+  { name: "مجموعة بيت دمى العائلة السعيدة", category: "toys", description: "بيت دمى للعب يضم دمى وأثاثاً صغيراً." },
+  { name: "ميكروفون لعبة وردي", category: "toys", description: "ميكروفون لعبة مرح كما يظهر في علبته." },
+  { name: "مجموعة ألعاب أجهزة منزلية صغيرة", category: "toys", description: "مجموعة لعب تمثيلي تضم أجهزة منزلية مصغرة." },
+  { name: "مجموعة لعب للمطبخ والمنزل", category: "toys", description: "ألعاب ملونة للطبخ واللعب التخيلي في المنزل." }
 ];
 
 const CATEGORY_LABELS = {
-  toys: "Toys & games",
-  stationery: "Stationery",
-  accessories: "Accessories",
-  party: "Party & gifts",
-  sweets: "Sweets & treats",
-  everyday: "Everyday",
-  more: "More finds"
+  toys: "ألعاب وتسالي",
+  stationery: "قرطاسية",
+  accessories: "إكسسوارات",
+  party: "حفلات وهدايا",
+  sweets: "حلويات",
+  everyday: "مستلزمات يومية",
+  more: "منتجات أخرى"
 };
 const PHOTO_CATALOG_DRAFTS = Array.from({ length: 69 }, (_, index) => {
   const details = PHOTO_DETAILS[index] || {
-    name: `More shop find ${index + 1}`,
+    name: `منتج متنوع ${index + 1}`,
     category: "more",
-    description: "See the photo for details, then ask us about price and availability."
+    description: "شاهدوا الصورة للتعرف على المنتج، واسألونا عن السعر والتوفر."
   };
   return {
     id: index + 1,
@@ -82,7 +82,7 @@ let localCatalogError = "";
 let localImageDbPromise = null;
 const localImageUrls = new Map();
 const FALLBACK_IMAGE = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480"><rect width="100%" height="100%" fill="#eee9dd"/><text x="50%" y="50%" text-anchor="middle" fill="#6d7565" font-family="sans-serif" font-size="24">Hijazi Shop</text></svg>'
+  '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480"><rect width="100%" height="100%" fill="#eee9dd"/><text x="50%" y="50%" text-anchor="middle" fill="#6d7565" font-family="sans-serif" font-size="24">متجر حجازي</text></svg>'
 );
 
 let shoppingList = [];
@@ -139,7 +139,7 @@ function escapeHTML(value) {
 
 function openLocalImageDatabase() {
   if (!("indexedDB" in window)) {
-    return Promise.reject(new Error("This browser does not support local product photo storage."));
+    return Promise.reject(new Error("هذا المتصفح لا يدعم تخزين صور المنتجات محلياً."));
   }
   if (!localImageDbPromise) {
     localImageDbPromise = new Promise((resolve, reject) => {
@@ -148,8 +148,8 @@ function openLocalImageDatabase() {
         request.result.createObjectStore(LOCAL_IMAGE_STORE_NAME);
       };
       request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error || new Error("Unable to open local product photo storage."));
-      request.onblocked = () => reject(new Error("Local product photo storage is blocked by another browser tab."));
+      request.onerror = () => reject(request.error || new Error("تعذر فتح مساحة تخزين صور المنتجات."));
+      request.onblocked = () => reject(new Error("تخزين صور المنتجات محظور بسبب علامة تبويب أخرى."));
     });
   }
   return localImageDbPromise;
@@ -161,8 +161,8 @@ async function storeLocalImage(imageId, imageBlob) {
     const transaction = database.transaction(LOCAL_IMAGE_STORE_NAME, "readwrite");
     transaction.objectStore(LOCAL_IMAGE_STORE_NAME).put(imageBlob, imageId);
     transaction.oncomplete = resolve;
-    transaction.onerror = () => reject(transaction.error || new Error("Unable to save the product photo."));
-    transaction.onabort = () => reject(transaction.error || new Error("Saving the product photo was cancelled."));
+    transaction.onerror = () => reject(transaction.error || new Error("تعذر حفظ صورة المنتج."));
+    transaction.onabort = () => reject(transaction.error || new Error("أُلغي حفظ صورة المنتج."));
   });
 }
 
@@ -172,7 +172,7 @@ async function readLocalImage(imageId) {
     const transaction = database.transaction(LOCAL_IMAGE_STORE_NAME, "readonly");
     const request = transaction.objectStore(LOCAL_IMAGE_STORE_NAME).get(imageId);
     request.onsuccess = () => resolve(request.result || null);
-    request.onerror = () => reject(request.error || new Error("Unable to read the product photo."));
+    request.onerror = () => reject(request.error || new Error("تعذرت قراءة صورة المنتج."));
   });
 }
 
@@ -182,8 +182,8 @@ async function removeLocalImage(imageId) {
     const transaction = database.transaction(LOCAL_IMAGE_STORE_NAME, "readwrite");
     transaction.objectStore(LOCAL_IMAGE_STORE_NAME).delete(imageId);
     transaction.oncomplete = resolve;
-    transaction.onerror = () => reject(transaction.error || new Error("Unable to remove the product photo."));
-    transaction.onabort = () => reject(transaction.error || new Error("Removing the product photo was cancelled."));
+    transaction.onerror = () => reject(transaction.error || new Error("تعذرت إزالة صورة المنتج."));
+    transaction.onabort = () => reject(transaction.error || new Error("أُلغيت إزالة صورة المنتج."));
   });
 }
 
@@ -201,7 +201,7 @@ async function loadLocalCatalog() {
     typeof product.description !== "string" ||
     typeof product.image !== "string"
   )) {
-    throw new TypeError("The saved local shop catalog is invalid.");
+    throw new TypeError("قائمة منتجات المتجر المحفوظة في هذا المتصفح غير صالحة.");
   }
 
   for (const [imageId, imageUrl] of localImageUrls) {
@@ -212,7 +212,7 @@ async function loadLocalCatalog() {
     if (!product.image.startsWith("local-image:")) return product;
     const imageId = product.image.slice("local-image:".length);
     const imageBlob = await readLocalImage(imageId);
-    if (!imageBlob) throw new Error(`The saved photo for "${product.name}" is missing.`);
+    if (!imageBlob) throw new Error(`صورة المنتج «${product.name}» غير موجودة في التخزين.`);
     const imageUrl = URL.createObjectURL(imageBlob);
     localImageUrls.set(imageId, imageUrl);
     return { ...product, image: imageUrl };
@@ -235,7 +235,7 @@ function loadShoppingList() {
     const saved = localStorage.getItem("hijazi_shop_list");
     const savedItems = saved ? JSON.parse(saved) : [];
     if (!Array.isArray(savedItems)) {
-      throw new TypeError("Saved shopping list must be an array");
+      throw new TypeError("قائمة التسوق المحفوظة يجب أن تكون قائمة منتجات.");
     }
 
     shoppingList = savedItems.filter((item) =>
@@ -255,7 +255,7 @@ function saveShoppingList() {
     localStorage.setItem("hijazi_shop_list", JSON.stringify(shoppingList));
   } catch (error) {
     console.error("Unable to save the shopping list:", error);
-    showToast("Your list could not be saved on this device.", "error");
+    showToast("تعذر حفظ قائمتكم على هذا الجهاز.", "error");
   }
 }
 
@@ -269,26 +269,26 @@ function renderProducts() {
 
   emptyResults.hidden = filtered.length !== 0;
   productsGrid.hidden = filtered.length === 0;
-  const categoryLabel = currentCategory === "all" ? "all categories" : CATEGORY_LABELS[currentCategory];
-  resultsCount.textContent = `Showing ${filtered.length} shop photos · ${categoryLabel}`;
+  const categoryLabel = currentCategory === "all" ? "كل الفئات" : CATEGORY_LABELS[currentCategory];
+  resultsCount.textContent = `عدد المنتجات: ${new Intl.NumberFormat("ar").format(filtered.length)} · ${categoryLabel}`;
   productsGrid.innerHTML = filtered.map((product) => {
     const inList = shoppingList.some((item) => item.id === product.id);
     const categoryName = CATEGORY_LABELS[product.category] || product.category;
     return `
       <article class="product-card">
         <div class="product-image-wrap">
-          <span class="photo-label">${product.category === "more" ? "More finds" : "In the shop"}</span>
+          <span class="photo-label">${product.category === "more" ? "منتجات متنوعة" : "من متجرنا"}</span>
           <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';">
-          <button class="quick-view-overlay-btn" type="button" onclick="openQuickView('${escapeHTML(product.id)}')">View details <span aria-hidden="true">↗</span></button>
+          <button class="quick-view-overlay-btn" type="button" onclick="openQuickView('${escapeHTML(product.id)}')">عرض التفاصيل <span aria-hidden="true">↖</span></button>
         </div>
         <div class="product-info">
           <div class="product-category">${escapeHTML(categoryName)}</div>
           <h3 class="product-name">${escapeHTML(product.name)}</h3>
           <p class="product-description">${escapeHTML(product.description)}</p>
           <div class="product-bottom">
-            <span class="price-prompt">Ask for price</span>
-            <button class="add-to-cart-btn${inList ? " is-saved" : ""}" type="button" onclick="addToList('${escapeHTML(product.id)}')" aria-label="${inList ? "Remove " + escapeHTML(product.name) + " from" : "Add " + escapeHTML(product.name) + " to"} your list">
-              ${inList ? "✓ Saved" : "+ Add to list"}
+            <span class="price-prompt">اسألوا عن السعر</span>
+            <button class="add-to-cart-btn${inList ? " is-saved" : ""}" type="button" onclick="addToList('${escapeHTML(product.id)}')" aria-label="${inList ? "إزالة " + escapeHTML(product.name) + " من" : "إضافة " + escapeHTML(product.name) + " إلى"} قائمتكم">
+              ${inList ? "✓ تمت الإضافة" : "+ أضف إلى القائمة"}
             </button>
           </div>
         </div>
@@ -304,10 +304,10 @@ function addToList(productId) {
   const existing = shoppingList.find((item) => String(item.id) === String(product.id));
   if (existing) {
     shoppingList = shoppingList.filter((item) => String(item.id) !== String(product.id));
-    showToast(`Removed "${product.name}" from your list.`, "info");
+    showToast(`تمت إزالة «${product.name}» من قائمتكم.`, "info");
   } else {
     shoppingList.push({ id: product.id, name: product.name, image: product.image, quantity: 1 });
-    showToast(`Saved "${product.name}" to your list.`, "success");
+    showToast(`أُضيف «${product.name}» إلى قائمتكم.`, "success");
   }
   saveShoppingList();
   renderProducts();
@@ -339,13 +339,14 @@ function clearList() {
   saveShoppingList();
   renderProducts();
   updateListUI();
-  showToast("Your list has been cleared.", "info");
+  showToast("تم إفراغ قائمتكم.", "info");
 }
 
 function updateListUI() {
   const itemCount = shoppingList.reduce((total, item) => total + item.quantity, 0);
-  cartCountBadge.textContent = itemCount;
-  cartTotalItems.textContent = itemCount;
+  const formattedItemCount = new Intl.NumberFormat("ar").format(itemCount);
+  cartCountBadge.textContent = formattedItemCount;
+  cartTotalItems.textContent = formattedItemCount;
   const isEmpty = shoppingList.length === 0;
   cartEmptyState.hidden = !isEmpty;
   cartItemsContainer.hidden = isEmpty;
@@ -356,14 +357,14 @@ function updateListUI() {
       <img src="${escapeHTML(item.image)}" alt="" class="cart-item-img" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';">
       <div class="cart-item-info">
         <h4 class="cart-item-title">${escapeHTML(item.name)}</h4>
-        <span class="price-prompt">Ask for price</span>
+        <span class="price-prompt">اسألوا عن السعر</span>
         <div class="cart-item-controls">
-          <div class="qty-control" aria-label="Quantity">
-            <button class="qty-btn" type="button" onclick="updateQuantity('${escapeHTML(item.id)}', -1)" aria-label="Decrease quantity">−</button>
+          <div class="qty-control" aria-label="الكمية">
+            <button class="qty-btn" type="button" onclick="updateQuantity('${escapeHTML(item.id)}', -1)" aria-label="تقليل الكمية">−</button>
             <span class="qty-display">${item.quantity}</span>
-            <button class="qty-btn" type="button" onclick="updateQuantity('${escapeHTML(item.id)}', 1)" aria-label="Increase quantity">+</button>
+            <button class="qty-btn" type="button" onclick="updateQuantity('${escapeHTML(item.id)}', 1)" aria-label="زيادة الكمية">+</button>
           </div>
-          <button class="cart-item-delete" type="button" onclick="removeFromList('${escapeHTML(item.id)}')">Remove</button>
+          <button class="cart-item-delete" type="button" onclick="removeFromList('${escapeHTML(item.id)}')">إزالة</button>
         </div>
       </div>
     </article>
@@ -393,9 +394,9 @@ function openQuickView(productId) {
       <span class="modal-category">${escapeHTML(categoryName)}</span>
       <h2 class="modal-title" id="modalTitle">${escapeHTML(product.name)}</h2>
       <p class="modal-desc">${escapeHTML(product.description)}</p>
-      <div class="detail-note"><span>✳</span><p>Ask us to confirm the current price, options and availability before ordering.</p></div>
-      <button class="btn btn-primary modal-list-btn" type="button" onclick="addToList('${escapeHTML(product.id)}'); closeQuickView();">${inList ? "Remove from my list" : "Add to my list"}</button>
-      <a class="modal-whatsapp-link" href="https://www.whatsapp.com/channel/0029Vb9JtnS002T5Bqzrsi0y" target="_blank" rel="noopener noreferrer">Visit Hijazi Shop on WhatsApp ↗</a>
+      <div class="detail-note"><span>✳</span><p>اسألونا عن السعر الحالي والخيارات والتوفر قبل الطلب.</p></div>
+      <button class="btn btn-primary modal-list-btn" type="button" onclick="addToList('${escapeHTML(product.id)}'); closeQuickView();">${inList ? "إزالة من قائمتي" : "أضف إلى قائمتي"}</button>
+      <a class="modal-whatsapp-link" href="https://www.whatsapp.com/channel/0029Vb9JtnS002T5Bqzrsi0y" target="_blank" rel="noopener noreferrer">زوروا متجر حجازي على واتساب ↖</a>
     </div>
   `;
   quickViewBackdrop.classList.add("open");
@@ -477,9 +478,9 @@ async function refreshCloudCatalog() {
     return true;
   } catch (error) {
     console.error("Unable to load the shared catalog:", error);
-    showToast("The shared catalog could not be loaded. Check the Supabase setup.", "error");
+    showToast("تعذر تحميل قائمة المنتجات المشتركة. تحققوا من إعداد Supabase.", "error");
     if (!adminBackdrop.hidden) {
-      adminStatus.textContent = `The shared catalog could not be loaded: ${error.message}`;
+      adminStatus.textContent = `تعذر تحميل قائمة المنتجات المشتركة: ${error.message}`;
     }
     return false;
   }
@@ -491,8 +492,8 @@ function openAdminPanel() {
   if (!supabaseClient) {
     adminLoginForm.hidden = true;
     adminSignedIn.hidden = false;
-    adminAccountLabel.textContent = "Local browser manager (no sign-in)";
-    adminStatus.textContent = "Local mode: changes are saved only in this browser on this device. These controls are not securely admin-only and products will not sync to visitors or other devices.";
+    adminAccountLabel.textContent = "إدارة محلية للمتجر (من دون تسجيل دخول)";
+    adminStatus.textContent = "الوضع المحلي: تُحفظ التغييرات في هذا المتصفح وعلى هذا الجهاز فقط. هذه الإدارة غير محمية بصلاحيات المدير، ولن تظهر التغييرات للزوار أو على الأجهزة الأخرى.";
     importCatalogBtn.hidden = true;
     adminProductForm.hidden = false;
     adminProductManagement.hidden = false;
@@ -501,7 +502,7 @@ function openAdminPanel() {
   }
   adminLoginForm.hidden = false;
   adminSignedIn.hidden = true;
-  adminStatus.textContent = "Sign in with your authorized administrator account.";
+  adminStatus.textContent = "سجّلوا الدخول بحساب مدير المتجر المعتمد.";
   supabaseClient.auth.getSession().then(({ data, error }) => {
     if (error) throw error;
     if (data.session) return verifyAdmin(data.session.user);
@@ -509,7 +510,7 @@ function openAdminPanel() {
     adminSignedIn.hidden = true;
   }).catch((error) => {
     console.error("Unable to check the administrator session:", error);
-    adminStatus.textContent = `Could not check the sign-in session: ${error.message}`;
+    adminStatus.textContent = `تعذر التحقق من جلسة الدخول: ${error.message}`;
   });
 }
 
@@ -530,14 +531,14 @@ async function verifyAdmin(user) {
     adminUser = null;
     adminLoginForm.hidden = false;
     adminSignedIn.hidden = true;
-    adminStatus.textContent = "This account is not authorized to manage the shop.";
+    adminStatus.textContent = "هذا الحساب غير مخوّل لإدارة المتجر.";
     return;
   }
   adminUser = user;
   adminLoginForm.hidden = true;
   adminSignedIn.hidden = false;
-  adminAccountLabel.textContent = `Signed in as ${user.email}`;
-  adminStatus.textContent = "You are signed in as an authorized shop administrator.";
+  adminAccountLabel.textContent = `تم تسجيل الدخول باسم ${user.email}`;
+  adminStatus.textContent = "تم تسجيل الدخول بحساب مدير المتجر المعتمد.";
   await refreshAdminProducts();
 }
 
@@ -550,47 +551,47 @@ async function refreshAdminProducts() {
   adminProductManagement.hidden = !cloudCatalogInitialized;
 
   if (!cloudCatalogInitialized) {
-    adminCatalogStatus.textContent = "The shared catalog is not set up yet. Publish the current photo listings to manage them here.";
+    adminCatalogStatus.textContent = "لم تُجهّز قائمة المنتجات المشتركة بعد. انشروا صور المنتجات الحالية لإدارتها من هنا.";
     return true;
   }
-  adminCatalogStatus.textContent = `${PRODUCTS.length} products in the shared catalog.`;
+  adminCatalogStatus.textContent = `عدد المنتجات في القائمة المشتركة: ${new Intl.NumberFormat("ar").format(PRODUCTS.length)}.`;
   adminProductList.innerHTML = PRODUCTS.length
     ? PRODUCTS.map((product) => `
       <li>
         <span>${escapeHTML(product.name)}<small>${escapeHTML(CATEGORY_LABELS[product.category] || product.category)}</small></span>
-        <button class="btn btn-secondary admin-remove-btn" type="button" data-remove-product="${escapeHTML(product.id)}">Remove</button>
+        <button class="btn btn-secondary admin-remove-btn" type="button" data-remove-product="${escapeHTML(product.id)}">إزالة</button>
       </li>
     `).join("")
-    : "<li class=\"admin-empty-list\">No products in the shared catalog.</li>";
+    : "<li class=\"admin-empty-list\">لا توجد منتجات في القائمة المشتركة.</li>";
   return true;
 }
 
 function refreshLocalAdminProducts() {
   adminCatalogStatus.textContent = localCatalogError
-    ? `Local catalog could not be loaded: ${localCatalogError}`
-    : `${PRODUCTS.length} products saved in this browser only.`;
+    ? `تعذر تحميل قائمة هذا المتصفح: ${localCatalogError}`
+    : `عدد المنتجات المحفوظة في هذا المتصفح فقط: ${new Intl.NumberFormat("ar").format(PRODUCTS.length)}.`;
   adminProductForm.hidden = Boolean(localCatalogError);
   adminProductList.innerHTML = localCatalogError
-    ? "<li class=\"admin-empty-list\">Product changes are disabled until the saved catalog can be read.</li>"
+    ? "<li class=\"admin-empty-list\">إدارة المنتجات متوقفة حتى يمكن قراءة القائمة المحفوظة.</li>"
     : PRODUCTS.length
     ? PRODUCTS.map((product) => `
       <li>
         <span>${escapeHTML(product.name)}<small>${escapeHTML(CATEGORY_LABELS[product.category] || product.category)}</small></span>
-        <button class="btn btn-secondary admin-remove-btn" type="button" data-remove-product="${escapeHTML(product.id)}">Remove</button>
+        <button class="btn btn-secondary admin-remove-btn" type="button" data-remove-product="${escapeHTML(product.id)}">إزالة</button>
       </li>
     `).join("")
-    : "<li class=\"admin-empty-list\">No products in the local catalog.</li>";
+    : "<li class=\"admin-empty-list\">لا توجد منتجات في قائمة هذا المتصفح.</li>";
 }
 
 async function publishPhotoCatalog() {
   if (!adminUser || cloudCatalogInitialized) return;
   const confirmed = window.confirm(
-    `Publish all ${PHOTO_CATALOG_DRAFTS.length} current photo listings to the shared shop catalog? This adds the listings without prices or stock claims.`
+    `هل تريدون نشر صور المنتجات الـ${PHOTO_CATALOG_DRAFTS.length} الحالية في القائمة المشتركة؟ ستُضاف المنتجات من دون تحديد أسعار أو مخزون.`
   );
   if (!confirmed) return;
 
   importCatalogBtn.disabled = true;
-  adminCatalogStatus.textContent = "Publishing the photo listings...";
+  adminCatalogStatus.textContent = "جارٍ نشر صور المنتجات...";
   try {
     const draftRows = PHOTO_CATALOG_DRAFTS.map((product) => ({
       id: String(product.id),
@@ -612,13 +613,13 @@ async function publishPhotoCatalog() {
     if (stateError) throw stateError;
     const refreshed = await refreshAdminProducts();
     if (!refreshed) {
-      adminCatalogStatus.textContent = "The photo listings were published, but the catalog could not be refreshed.";
+      adminCatalogStatus.textContent = "نُشرت صور المنتجات، لكن تعذر تحديث القائمة.";
       return;
     }
-    showToast("The photo listings are now in the shared catalog.", "success");
+    showToast("أُضيفت صور المنتجات إلى القائمة المشتركة.", "success");
   } catch (error) {
     console.error("Unable to publish the photo listings:", error);
-    adminCatalogStatus.textContent = `The photo listings could not be published: ${error.message}`;
+    adminCatalogStatus.textContent = `تعذر نشر صور المنتجات: ${error.message}`;
   } finally {
     importCatalogBtn.disabled = false;
   }
@@ -636,18 +637,18 @@ async function addCloudProduct(event) {
   const description = document.getElementById("newProductDescription").value.trim();
   const imageFile = document.getElementById("newProductImage").files[0];
   if (!name || !description) {
-    adminCatalogStatus.textContent = "Enter a product name and description before adding it.";
+    adminCatalogStatus.textContent = "أدخلوا اسم المنتج ووصفه قبل الإضافة.";
     return;
   }
   if (!imageFile || !["image/jpeg", "image/png", "image/webp"].includes(imageFile.type) || imageFile.size > 10 * 1024 * 1024) {
-    adminCatalogStatus.textContent = "Choose a JPG, PNG or WebP photo smaller than 10 MB.";
+    adminCatalogStatus.textContent = "اختاروا صورة JPG أو PNG أو WebP بحجم أقل من ١٠ ميغابايت.";
     return;
   }
-  if (!window.confirm(`Add "${name}" to the shared shop catalog?`)) return;
+  if (!window.confirm(`هل تريدون إضافة «${name}» إلى قائمة المتجر المشتركة؟`)) return;
 
   const submitButton = adminProductForm.querySelector('button[type="submit"]');
   submitButton.disabled = true;
-  adminCatalogStatus.textContent = "Uploading the product photo...";
+  adminCatalogStatus.textContent = "جارٍ رفع صورة المنتج...";
   let imagePath = null;
   try {
     const safeFileName = imageFile.name.replace(/[^a-zA-Z0-9._-]/g, "-");
@@ -670,10 +671,10 @@ async function addCloudProduct(event) {
 
     adminProductForm.reset();
     await refreshAdminProducts();
-    showToast(`Added "${name}" to the shop.`, "success");
+    showToast(`أُضيف «${name}» إلى المتجر.`, "success");
   } catch (error) {
     console.error("Unable to add the product:", error);
-    adminCatalogStatus.textContent = `The product could not be added: ${error.message}`;
+    adminCatalogStatus.textContent = `تعذرت إضافة المنتج: ${error.message}`;
     if (imagePath) {
       try {
         const { error: cleanupError } = await supabaseClient.storage.from("hijazi-products").remove([imagePath]);
@@ -694,18 +695,18 @@ async function addLocalProduct() {
   const description = document.getElementById("newProductDescription").value.trim();
   const imageFile = document.getElementById("newProductImage").files[0];
   if (!name || !description) {
-    adminCatalogStatus.textContent = "Enter a product name and description before adding it.";
+    adminCatalogStatus.textContent = "أدخلوا اسم المنتج ووصفه قبل الإضافة.";
     return;
   }
   if (!imageFile || !["image/jpeg", "image/png", "image/webp"].includes(imageFile.type) || imageFile.size > 10 * 1024 * 1024) {
-    adminCatalogStatus.textContent = "Choose a JPG, PNG or WebP photo smaller than 10 MB.";
+    adminCatalogStatus.textContent = "اختاروا صورة JPG أو PNG أو WebP بحجم أقل من ١٠ ميغابايت.";
     return;
   }
-  if (!window.confirm(`Add "${name}" to this browser's local shop catalog? Other devices will not see this change.`)) return;
+  if (!window.confirm(`هل تريدون إضافة «${name}» إلى قائمة المتجر في هذا المتصفح؟ لن تظهر التغييرات على الأجهزة الأخرى.`)) return;
 
   const submitButton = adminProductForm.querySelector('button[type="submit"]');
   submitButton.disabled = true;
-  adminCatalogStatus.textContent = "Saving the product in this browser...";
+  adminCatalogStatus.textContent = "جارٍ حفظ المنتج في هذا المتصفح...";
   const imageId = `local-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   let imageStored = false;
   const previousProducts = PRODUCTS;
@@ -726,11 +727,11 @@ async function addLocalProduct() {
     adminProductForm.reset();
     renderProducts();
     refreshLocalAdminProducts();
-    showToast(`Added "${name}" to this browser's catalog.`, "success");
+    showToast(`أُضيف «${name}» إلى قائمة هذا المتصفح.`, "success");
   } catch (error) {
     PRODUCTS = previousProducts;
     console.error("Unable to save the local product:", error);
-    adminCatalogStatus.textContent = `The product could not be saved in this browser: ${error.message}`;
+    adminCatalogStatus.textContent = `تعذر حفظ المنتج في هذا المتصفح: ${error.message}`;
     if (imageStored) {
       try {
         await removeLocalImage(imageId);
@@ -750,8 +751,8 @@ async function removeCloudProduct(productId) {
   }
   if (!adminUser) return;
   const product = PRODUCTS.find((entry) => String(entry.id) === String(productId));
-  if (!product || !window.confirm(`Remove "${product.name}" from the shared shop catalog?`)) return;
-  adminCatalogStatus.textContent = `Removing "${product.name}"...`;
+  if (!product || !window.confirm(`هل تريدون إزالة «${product.name}» من قائمة المتجر المشتركة؟`)) return;
+  adminCatalogStatus.textContent = `جارٍ إزالة «${product.name}»...`;
 
   try {
     const { data, error } = await supabaseClient
@@ -776,17 +777,17 @@ async function removeCloudProduct(productId) {
       }
     }
     await refreshAdminProducts();
-    showToast(photoCleanupFailed ? "Product removed; its photo could not be cleaned up." : `Removed "${product.name}" from the shop.`, photoCleanupFailed ? "error" : "success");
+    showToast(photoCleanupFailed ? "أُزيل المنتج، لكن تعذر حذف صورته." : `أُزيل «${product.name}» من المتجر.`, photoCleanupFailed ? "error" : "success");
   } catch (error) {
     console.error("Unable to remove the product:", error);
-    adminCatalogStatus.textContent = `The product could not be removed: ${error.message}`;
+    adminCatalogStatus.textContent = `تعذرت إزالة المنتج: ${error.message}`;
   }
 }
 
 async function removeLocalProduct(productId) {
   if (localCatalogError) return;
   const product = PRODUCTS.find((entry) => String(entry.id) === String(productId));
-  if (!product || !window.confirm(`Remove "${product.name}" from this browser's local shop catalog? Other devices will not be affected.`)) return;
+  if (!product || !window.confirm(`هل تريدون إزالة «${product.name}» من قائمة هذا المتصفح؟ لن تتأثر الأجهزة الأخرى.`)) return;
 
   const previousProducts = PRODUCTS;
   PRODUCTS = PRODUCTS.filter((entry) => String(entry.id) !== String(productId));
@@ -795,7 +796,7 @@ async function removeLocalProduct(productId) {
   } catch (error) {
     PRODUCTS = previousProducts;
     console.error("Unable to update the local catalog:", error);
-    adminCatalogStatus.textContent = `The product could not be removed: ${error.message}`;
+    adminCatalogStatus.textContent = `تعذرت إزالة المنتج: ${error.message}`;
     return;
   }
 
@@ -814,10 +815,10 @@ async function removeLocalProduct(productId) {
       await removeLocalImage(imageId);
     } catch (error) {
       console.error("The product was removed, but its local photo could not be deleted:", error);
-      adminCatalogStatus.textContent = `The product was removed, but its saved photo could not be deleted: ${error.message}`;
+      adminCatalogStatus.textContent = `أُزيل المنتج، لكن تعذر حذف صورته المحفوظة: ${error.message}`;
     }
   }
-  showToast(`Removed "${product.name}" from this browser's catalog.`, "success");
+  showToast(`أُزيل «${product.name}» من قائمة هذا المتصفح.`, "success");
 }
 
 function resetFilters() {
@@ -885,7 +886,7 @@ function initEvents() {
   adminLoginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!supabaseClient) return;
-    adminStatus.textContent = "Signing in...";
+    adminStatus.textContent = "جارٍ تسجيل الدخول...";
     try {
       const { data, error } = await supabaseClient.auth.signInWithPassword({
         email: document.getElementById("adminEmail").value.trim(),
@@ -895,7 +896,7 @@ function initEvents() {
       await verifyAdmin(data.user);
     } catch (error) {
       console.error("Administrator sign-in or verification failed:", error);
-      adminStatus.textContent = `Sign-in or administrator verification failed: ${error.message}`;
+      adminStatus.textContent = `تعذر تسجيل الدخول أو التحقق من صلاحية المدير: ${error.message}`;
     }
   });
   adminSignOutBtn.addEventListener("click", async () => {
@@ -905,10 +906,10 @@ function initEvents() {
       adminUser = null;
       adminLoginForm.hidden = false;
       adminSignedIn.hidden = true;
-      adminStatus.textContent = "You have signed out.";
+      adminStatus.textContent = "تم تسجيل الخروج.";
     } catch (error) {
       console.error("Unable to sign out the administrator:", error);
-      adminCatalogStatus.textContent = `Sign-out failed: ${error.message}`;
+      adminCatalogStatus.textContent = `تعذر تسجيل الخروج: ${error.message}`;
     }
   });
   importCatalogBtn.addEventListener("click", publishPhotoCatalog);
@@ -935,7 +936,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     } catch (error) {
       localCatalogError = error.message;
       console.error("Unable to load the local catalog:", error);
-      showToast("The saved local catalog could not be loaded. Product management is paused.", "error");
+      showToast("تعذر تحميل قائمة المنتجات المحفوظة. أُوقفت إدارة المنتجات مؤقتاً.", "error");
     }
   }
   loadShoppingList();

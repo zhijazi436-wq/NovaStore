@@ -1649,6 +1649,8 @@ button {
   }
 }
 
+
+
 /* Hijazi Shop */
 :root {
   --primary: #52674f;
@@ -2286,5 +2288,135 @@ body {
 
   .modal-img-wrap img {
     max-height: 300px;
+  }
+}
+
+html[dir="rtl"] .search-box input {
+  padding: 0.6rem 2.5rem 0.6rem 2.2rem;
+}
+
+html[dir="rtl"] .search-icon {
+  right: 0.85rem;
+  left: auto;
+}
+
+html[dir="rtl"] .clear-search-btn {
+  right: auto;
+  left: 0.75rem;
+}
+
+html[dir="rtl"] .cart-count-badge {
+  right: auto;
+  left: -3px;
+}
+
+html[dir="rtl"] .hero-floating-badge,
+html[dir="rtl"] .badge-tag,
+html[dir="rtl"] .photo-label {
+  left: auto;
+  right: 0.85rem;
+}
+
+html[dir="rtl"] .hero-floating-badge {
+  right: 1.5rem;
+}
+
+html[dir="rtl"] .photo-label {
+  right: 0.75rem;
+}
+
+html[dir="rtl"] .sparkle-one {
+  right: auto;
+  left: 0.4rem;
+}
+
+html[dir="rtl"] .sparkle-two {
+  left: auto;
+  right: 0;
+}
+
+html[dir="rtl"] .footer-links-group a:hover {
+  padding-left: 0;
+  padding-right: 4px;
+}
+
+html[dir="rtl"] .quick-view-overlay-btn span {
+  margin-left: 0;
+  margin-right: 0.25rem;
+}
+
+html[dir="rtl"] .cart-drawer {
+  right: auto;
+  left: 0;
+  box-shadow: 10px 0 30px rgba(0, 0, 0, 0.15);
+  transform: translateX(-100%);
+}
+
+html[dir="rtl"] .cart-drawer.open {
+  transform: translateX(0);
+}
+
+html[dir="rtl"] .modal-close-btn {
+  right: auto;
+  left: 1rem;
+}
+
+html[dir="rtl"] .modal-features-list {
+  padding-left: 0;
+  padding-right: 1.25rem;
+}
+
+html[dir="rtl"] .modal-title {
+  padding-right: 0;
+  padding-left: 1.7rem;
+}
+
+html[dir="rtl"] .toast-container {
+  left: auto;
+  right: 1.5rem;
+}
+
+html[dir="rtl"] .toast.toast-success,
+html[dir="rtl"] .toast.toast-info,
+html[dir="rtl"] .toast.toast-error {
+  border-left: 1px solid var(--border-color);
+  border-right-width: 4px;
+}
+
+html[dir="rtl"] .toast.toast-success {
+  border-right-color: var(--primary);
+}
+
+html[dir="rtl"] .toast.toast-info {
+  border-right-color: var(--accent);
+}
+
+html[dir="rtl"] .toast.toast-error {
+  border-right-color: var(--danger);
+}
+
+html[dir="rtl"] .order-summary-box {
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  html[dir="rtl"] .nav-actions {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  html[dir="rtl"] .nav-links {
+    left: auto;
+    right: 0;
+  }
+
+  html[dir="rtl"] .newsletter-wrapper {
+    text-align: center;
+  }
+}
+
+@media (max-width: 992px) {
+  html[dir="rtl"] .newsletter-wrapper {
+    text-align: right;
   }
 }
