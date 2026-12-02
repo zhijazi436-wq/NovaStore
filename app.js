@@ -245,7 +245,7 @@ function loadShoppingList() {
       return { id: product.id, name: product.name, image: product.image, quantity: Math.max(1, Number(item.quantity) || 1) };
     });
   } catch (error) {
-    console.error("Unable to load the saved shopping list:", error);
+    console.error("تعذر تحميل قائمة التسوق المحفوظة:", error);
     shoppingList = [];
   }
 }
@@ -254,7 +254,7 @@ function saveShoppingList() {
   try {
     localStorage.setItem("hijazi_shop_list", JSON.stringify(shoppingList));
   } catch (error) {
-    console.error("Unable to save the shopping list:", error);
+    console.error("تعذر حفظ قائمة التسوق:", error);
     showToast("تعذر حفظ قائمتكم على هذا الجهاز.", "error");
   }
 }
@@ -424,7 +424,7 @@ function initializeSupabase() {
     return false;
   }
   if (!window.supabase || typeof window.supabase.createClient !== "function") {
-    console.error("Supabase's browser library did not load.");
+    console.error("تعذر تحميل مكتبة قاعدة البيانات المشتركة.");
     return false;
   }
 
@@ -433,7 +433,7 @@ function initializeSupabase() {
     refreshCloudCatalog();
     return true;
   } catch (error) {
-    console.error("Unable to initialize the shared catalog:", error);
+    console.error("تعذر تهيئة قائمة المنتجات المشتركة:", error);
     return false;
   }
 }
@@ -477,10 +477,10 @@ async function refreshCloudCatalog() {
     }
     return true;
   } catch (error) {
-    console.error("Unable to load the shared catalog:", error);
+    console.error("تعذر تحميل قائمة المنتجات المشتركة:", error);
     showToast("تعذر تحميل قائمة المنتجات المشتركة. تحققوا من إعداد Supabase.", "error");
     if (!adminBackdrop.hidden) {
-      adminStatus.textContent = `تعذر تحميل قائمة المنتجات المشتركة: ${error.message}`;
+      adminStatus.textContent = "تعذر تحميل قائمة المنتجات المشتركة. تحققوا من الاتصال وإعدادات قاعدة البيانات.";
     }
     return false;
   }
@@ -509,8 +509,8 @@ function openAdminPanel() {
     adminLoginForm.hidden = false;
     adminSignedIn.hidden = true;
   }).catch((error) => {
-    console.error("Unable to check the administrator session:", error);
-    adminStatus.textContent = `تعذر التحقق من جلسة الدخول: ${error.message}`;
+    console.error("تعذر التحقق من جلسة دخول المدير:", error);
+    adminStatus.textContent = "تعذر التحقق من جلسة الدخول. تحققوا من الاتصال وحاولوا مجدداً.";
   });
 }
 
@@ -568,7 +568,7 @@ async function refreshAdminProducts() {
 
 function refreshLocalAdminProducts() {
   adminCatalogStatus.textContent = localCatalogError
-    ? `تعذر تحميل قائمة هذا المتصفح: ${localCatalogError}`
+    ? "تعذر تحميل قائمة المنتجات المحفوظة في هذا المتصفح."
     : `عدد المنتجات المحفوظة في هذا المتصفح فقط: ${new Intl.NumberFormat("ar").format(PRODUCTS.length)}.`;
   adminProductForm.hidden = Boolean(localCatalogError);
   adminProductList.innerHTML = localCatalogError
@@ -618,8 +618,8 @@ async function publishPhotoCatalog() {
     }
     showToast("أُضيفت صور المنتجات إلى القائمة المشتركة.", "success");
   } catch (error) {
-    console.error("Unable to publish the photo listings:", error);
-    adminCatalogStatus.textContent = `تعذر نشر صور المنتجات: ${error.message}`;
+    console.error("تعذر نشر صور المنتجات:", error);
+    adminCatalogStatus.textContent = "تعذر نشر صور المنتجات. تحققوا من الاتصال وإعدادات قاعدة البيانات.";
   } finally {
     importCatalogBtn.disabled = false;
   }
@@ -673,14 +673,14 @@ async function addCloudProduct(event) {
     await refreshAdminProducts();
     showToast(`أُضيف «${name}» إلى المتجر.`, "success");
   } catch (error) {
-    console.error("Unable to add the product:", error);
-    adminCatalogStatus.textContent = `تعذرت إضافة المنتج: ${error.message}`;
+    console.error("تعذرت إضافة المنتج:", error);
+    adminCatalogStatus.textContent = "تعذرت إضافة المنتج. تحققوا من الاتصال وإعدادات قاعدة البيانات ثم حاولوا مجدداً.";
     if (imagePath) {
       try {
         const { error: cleanupError } = await supabaseClient.storage.from("hijazi-products").remove([imagePath]);
-        if (cleanupError) console.error("Unable to clean up the unused product photo:", cleanupError);
+        if (cleanupError) console.error("تعذر حذف صورة المنتج غير المستخدمة:", cleanupError);
       } catch (cleanupError) {
-        console.error("Unable to clean up the unused product photo:", cleanupError);
+        console.error("تعذر حذف صورة المنتج غير المستخدمة:", cleanupError);
       }
     }
   } finally {
@@ -730,13 +730,13 @@ async function addLocalProduct() {
     showToast(`أُضيف «${name}» إلى قائمة هذا المتصفح.`, "success");
   } catch (error) {
     PRODUCTS = previousProducts;
-    console.error("Unable to save the local product:", error);
-    adminCatalogStatus.textContent = `تعذر حفظ المنتج في هذا المتصفح: ${error.message}`;
+    console.error("تعذر حفظ المنتج محلياً:", error);
+    adminCatalogStatus.textContent = "تعذر حفظ المنتج في هذا المتصفح. تحققوا من مساحة التخزين وحاولوا مجدداً.";
     if (imageStored) {
       try {
         await removeLocalImage(imageId);
       } catch (cleanupError) {
-        console.error("Unable to clean up the unsaved local product photo:", cleanupError);
+        console.error("تعذر حذف صورة المنتج التي لم تُحفظ:", cleanupError);
       }
     }
   } finally {
@@ -768,19 +768,19 @@ async function removeCloudProduct(productId) {
       try {
         const { error: cleanupError } = await supabaseClient.storage.from("hijazi-products").remove([data.image_path]);
         if (cleanupError) {
-          console.error("The product was removed, but its photo could not be deleted:", cleanupError);
+          console.error("أُزيل المنتج، لكن تعذر حذف صورته:", cleanupError);
           photoCleanupFailed = true;
         }
       } catch (cleanupError) {
-        console.error("The product was removed, but its photo could not be deleted:", cleanupError);
+        console.error("أُزيل المنتج، لكن تعذر حذف صورته:", cleanupError);
         photoCleanupFailed = true;
       }
     }
     await refreshAdminProducts();
     showToast(photoCleanupFailed ? "أُزيل المنتج، لكن تعذر حذف صورته." : `أُزيل «${product.name}» من المتجر.`, photoCleanupFailed ? "error" : "success");
   } catch (error) {
-    console.error("Unable to remove the product:", error);
-    adminCatalogStatus.textContent = `تعذرت إزالة المنتج: ${error.message}`;
+    console.error("تعذرت إزالة المنتج:", error);
+    adminCatalogStatus.textContent = "تعذرت إزالة المنتج. تحققوا من الاتصال وحاولوا مجدداً.";
   }
 }
 
@@ -795,8 +795,8 @@ async function removeLocalProduct(productId) {
     saveLocalCatalog();
   } catch (error) {
     PRODUCTS = previousProducts;
-    console.error("Unable to update the local catalog:", error);
-    adminCatalogStatus.textContent = `تعذرت إزالة المنتج: ${error.message}`;
+    console.error("تعذر تحديث قائمة المنتجات المحلية:", error);
+    adminCatalogStatus.textContent = "تعذرت إزالة المنتج من قائمة هذا المتصفح. تحققوا من مساحة التخزين وحاولوا مجدداً.";
     return;
   }
 
@@ -814,8 +814,8 @@ async function removeLocalProduct(productId) {
     try {
       await removeLocalImage(imageId);
     } catch (error) {
-      console.error("The product was removed, but its local photo could not be deleted:", error);
-      adminCatalogStatus.textContent = `أُزيل المنتج، لكن تعذر حذف صورته المحفوظة: ${error.message}`;
+      console.error("أُزيل المنتج، لكن تعذر حذف صورته المحفوظة:", error);
+      adminCatalogStatus.textContent = "أُزيل المنتج، لكن تعذر حذف صورته المحفوظة من هذا المتصفح.";
     }
   }
   showToast(`أُزيل «${product.name}» من قائمة هذا المتصفح.`, "success");
@@ -895,8 +895,8 @@ function initEvents() {
       if (error) throw error;
       await verifyAdmin(data.user);
     } catch (error) {
-      console.error("Administrator sign-in or verification failed:", error);
-      adminStatus.textContent = `تعذر تسجيل الدخول أو التحقق من صلاحية المدير: ${error.message}`;
+      console.error("تعذر تسجيل دخول المدير أو التحقق من صلاحيته:", error);
+      adminStatus.textContent = "تعذر تسجيل الدخول أو التحقق من صلاحية المدير. تحققوا من بيانات الدخول وحاولوا مجدداً.";
     }
   });
   adminSignOutBtn.addEventListener("click", async () => {
@@ -908,8 +908,8 @@ function initEvents() {
       adminSignedIn.hidden = true;
       adminStatus.textContent = "تم تسجيل الخروج.";
     } catch (error) {
-      console.error("Unable to sign out the administrator:", error);
-      adminCatalogStatus.textContent = `تعذر تسجيل الخروج: ${error.message}`;
+      console.error("تعذر تسجيل خروج المدير:", error);
+      adminCatalogStatus.textContent = "تعذر تسجيل الخروج. تحققوا من الاتصال وحاولوا مجدداً.";
     }
   });
   importCatalogBtn.addEventListener("click", publishPhotoCatalog);
@@ -934,8 +934,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     try {
       await loadLocalCatalog();
     } catch (error) {
-      localCatalogError = error.message;
-      console.error("Unable to load the local catalog:", error);
+      localCatalogError = "تعذر تحميل قائمة المنتجات المحفوظة.";
+      console.error("تعذر تحميل قائمة المنتجات المحلية:", error);
       showToast("تعذر تحميل قائمة المنتجات المحفوظة. أُوقفت إدارة المنتجات مؤقتاً.", "error");
     }
   }
